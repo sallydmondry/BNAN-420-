@@ -1,0 +1,872 @@
+{
+  "decision": {
+    "agent": "decision_strategist",
+    "engine": "local",
+    "confidence": 0.87,
+    "log": [
+      "Combined take-home (Paycheck Agent) and city budgets (Cost of Living Agent) into money left over each month.",
+      "Scored 3 offers on 5 weighted components.",
+      "Ran 6 what-if checks on alternatives the other agents priced; 0 would change the winner."
+    ],
+    "warnings": [],
+    "elapsed_ms": 1,
+    "summary": "Offer C ranks first",
+    "scorecard": [
+      {
+        "offer_id": "A",
+        "label": "Offer A",
+        "company": "Saguaro Data Works",
+        "job_title": "Junior Data Analyst",
+        "metro_name": "Tucson, AZ",
+        "base_salary": 62000.0,
+        "take_home_monthly": 3862.84,
+        "taxes_monthly": 873.82,
+        "pretax_savings_monthly": 430.0,
+        "rent_monthly": 1297.83,
+        "living_costs_monthly": 1583.65,
+        "loans_monthly": 300.0,
+        "extras_monthly": 0.0,
+        "left_over_monthly": 681.36,
+        "comp_1yr": 64480.0,
+        "comp_3yr": 199301.23,
+        "comp_breakdown": {
+          "base": 62000.0,
+          "signing_bonus": 0.0,
+          "expected_bonus": 0.0,
+          "employer_401k": 2480.0,
+          "employer_hsa": 0.0,
+          "relocation": 0.0,
+          "equity_per_year": 0.0
+        },
+        "employer_401k_match_annual": 2480.0,
+        "market_percentile": 8.2,
+        "market_label": "below",
+        "lifestyle_score": 56.0,
+        "culture_rating": 3.62,
+        "components": [
+          {
+            "key": "money_left_over",
+            "label": "Money left over",
+            "score": 73.1,
+            "weight": 0.4,
+            "basis": "$681/mo left over"
+          },
+          {
+            "key": "total_comp",
+            "label": "Total compensation (3 yr)",
+            "score": 80.9,
+            "weight": 0.2,
+            "basis": "$199,301 over 3 years"
+          },
+          {
+            "key": "lifestyle",
+            "label": "Lifestyle fit",
+            "score": 56.0,
+            "weight": 0.25,
+            "basis": "fit score 56/100"
+          },
+          {
+            "key": "market_position",
+            "label": "Market position",
+            "score": 8.2,
+            "weight": 0.1,
+            "basis": "~8th percentile of local pay for the role"
+          },
+          {
+            "key": "culture",
+            "label": "Culture (simulated reviews)",
+            "score": 65.5,
+            "weight": 0.05,
+            "basis": "3.6/5 average (SIMULATED reviews)"
+          }
+        ],
+        "total_score": 63.5,
+        "rank": 3,
+        "missing": []
+      },
+      {
+        "offer_id": "C",
+        "label": "Offer C",
+        "company": "Oak City Insights",
+        "job_title": "Analytics Associate",
+        "metro_name": "Raleigh, NC",
+        "base_salary": 70000.0,
+        "take_home_monthly": 4292.73,
+        "taxes_monthly": 1070.61,
+        "pretax_savings_monthly": 470.0,
+        "rent_monthly": 1457.17,
+        "living_costs_monthly": 1584.93,
+        "loans_monthly": 300.0,
+        "extras_monthly": 0.0,
+        "left_over_monthly": 950.63,
+        "comp_1yr": 81800.0,
+        "comp_3yr": 246494.74,
+        "comp_breakdown": {
+          "base": 70000.0,
+          "signing_bonus": 3000.0,
+          "expected_bonus": 5250.0,
+          "employer_401k": 2800.0,
+          "employer_hsa": 750.0,
+          "relocation": 0.0,
+          "equity_per_year": 0.0
+        },
+        "employer_401k_match_annual": 2800.0,
+        "market_percentile": 7.5,
+        "market_label": "below",
+        "lifestyle_score": 44.4,
+        "culture_rating": 3.52,
+        "components": [
+          {
+            "key": "money_left_over",
+            "label": "Money left over",
+            "score": 100.0,
+            "weight": 0.4,
+            "basis": "$951/mo left over"
+          },
+          {
+            "key": "total_comp",
+            "label": "Total compensation (3 yr)",
+            "score": 100.0,
+            "weight": 0.2,
+            "basis": "$246,495 over 3 years"
+          },
+          {
+            "key": "lifestyle",
+            "label": "Lifestyle fit",
+            "score": 44.4,
+            "weight": 0.25,
+            "basis": "fit score 44/100"
+          },
+          {
+            "key": "market_position",
+            "label": "Market position",
+            "score": 7.5,
+            "weight": 0.1,
+            "basis": "~8th percentile of local pay for the role"
+          },
+          {
+            "key": "culture",
+            "label": "Culture (simulated reviews)",
+            "score": 63.0,
+            "weight": 0.05,
+            "basis": "3.5/5 average (SIMULATED reviews)"
+          }
+        ],
+        "total_score": 75.0,
+        "rank": 1,
+        "missing": []
+      },
+      {
+        "offer_id": "B",
+        "label": "Offer B",
+        "company": "Allegheny Analytics",
+        "job_title": "Data Analyst I",
+        "metro_name": "Pittsburgh, PA",
+        "base_salary": 68000.0,
+        "take_home_monthly": 3998.2,
+        "taxes_monthly": 1208.47,
+        "pretax_savings_monthly": 460.0,
+        "rent_monthly": 1214.35,
+        "living_costs_monthly": 1628.77,
+        "loans_monthly": 300.0,
+        "extras_monthly": 0.0,
+        "left_over_monthly": 855.08,
+        "comp_1yr": 77440.0,
+        "comp_3yr": 230995.7,
+        "comp_breakdown": {
+          "base": 68000.0,
+          "signing_bonus": 4000.0,
+          "expected_bonus": 3400.0,
+          "employer_401k": 2040.0,
+          "employer_hsa": 0.0,
+          "relocation": 0.0,
+          "equity_per_year": 0.0
+        },
+        "employer_401k_match_annual": 2040.0,
+        "market_percentile": 19.1,
+        "market_label": "below",
+        "lifestyle_score": 39.9,
+        "culture_rating": 3.63,
+        "components": [
+          {
+            "key": "money_left_over",
+            "label": "Money left over",
+            "score": 90.4,
+            "weight": 0.4,
+            "basis": "$855/mo left over"
+          },
+          {
+            "key": "total_comp",
+            "label": "Total compensation (3 yr)",
+            "score": 93.7,
+            "weight": 0.2,
+            "basis": "$230,996 over 3 years"
+          },
+          {
+            "key": "lifestyle",
+            "label": "Lifestyle fit",
+            "score": 39.9,
+            "weight": 0.25,
+            "basis": "fit score 40/100"
+          },
+          {
+            "key": "market_position",
+            "label": "Market position",
+            "score": 19.1,
+            "weight": 0.1,
+            "basis": "~19th percentile of local pay for the role"
+          },
+          {
+            "key": "culture",
+            "label": "Culture (simulated reviews)",
+            "score": 65.8,
+            "weight": 0.05,
+            "basis": "3.6/5 average (SIMULATED reviews)"
+          }
+        ],
+        "total_score": 70.1,
+        "rank": 2,
+        "missing": []
+      }
+    ],
+    "winner": "C",
+    "is_tie": false,
+    "headline": "Offer C (Oak City Insights, Raleigh, NC) comes out ahead and leaves you $96 more per month after taxes, rent and living costs.",
+    "monthly_advantage": 95.55,
+    "recommendation": "Offer C (Oak City Insights, Raleigh, NC) comes out ahead and leaves you $96 more per month after taxes, rent and living costs. Its biggest edge on your scorecard is money left over ($951/mo left over). None of the what-if checks we ran flips the result, so it's a fairly robust choice. These are estimates for comparison, not financial advice.",
+    "reasoning": [
+      "Offer C (Raleigh, NC): $4,293 take-home \u2212 $1,457 rent \u2212 $1,585 living costs \u2212 $300 loans & other = $951 left over each month.",
+      "Offer B (Pittsburgh, PA): $3,998 take-home \u2212 $1,214 rent \u2212 $1,629 living costs \u2212 $300 loans & other = $855 left over each month.",
+      "Offer A (Tucson, AZ): $3,863 take-home \u2212 $1,298 rent \u2212 $1,584 living costs \u2212 $300 loans & other = $681 left over each month.",
+      "Rent is $243/month higher in Raleigh, NC than in Pittsburgh, PA.",
+      "Taxes take $335/month more in Pittsburgh, PA than in Tucson, AZ.",
+      "Offer A's employer 401(k) contribution is worth $2,480/year at your contribution rate.",
+      "Offer C's employer 401(k) contribution is worth $2,800/year at your contribution rate.",
+      "Offer B's employer 401(k) contribution is worth $2,040/year at your contribution rate."
+    ],
+    "sensitivity": [
+      {
+        "lever": "housing",
+        "statement": "Living with a roommate instead would not change the winner.",
+        "flips": false,
+        "new_winner": null,
+        "threshold": null
+      },
+      {
+        "lever": "rent",
+        "statement": "Rents 50% higher or lower everywhere would not change the winner.",
+        "flips": false,
+        "new_winner": null,
+        "threshold": null
+      },
+      {
+        "lever": "bonus_payout",
+        "statement": "Bonuses paying anywhere from 0% to 150% of target would not change the winner.",
+        "flips": false,
+        "new_winner": null,
+        "threshold": null
+      },
+      {
+        "lever": "contribution_401k",
+        "statement": "Contributing anywhere from 0% to 15% to your 401(k) would not change the winner.",
+        "flips": false,
+        "new_winner": null,
+        "threshold": null
+      },
+      {
+        "lever": "loans",
+        "statement": "Student loan payments are the same in every city, so they lower money left over equally and cannot flip the decision on their own.",
+        "flips": false,
+        "new_winner": null,
+        "threshold": null
+      },
+      {
+        "lever": "weights",
+        "statement": "The winner is the same whether you weigh money alone or lifestyle most.",
+        "flips": false,
+        "new_winner": null,
+        "threshold": null
+      }
+    ],
+    "confidence_note": "High confidence: every input was found or computed."
+  },
+  "market_benchmarks": {
+    "agent": "market",
+    "engine": "local",
+    "confidence": 0.7,
+    "log": [
+      "Offer A: Data Scientists \u2192 salary at ~8th percentile in Tucson, AZ.",
+      "Offer A: culture from 40 SIMULATED reviews.",
+      "Offer C: Data Scientists \u2192 salary at ~8th percentile in Raleigh-Cary, NC.",
+      "Offer C: culture from 31 SIMULATED reviews.",
+      "Offer B: Data Scientists \u2192 salary at ~19th percentile in Pittsburgh, PA.",
+      "Offer B: culture from 27 SIMULATED reviews.",
+      "Wages: BLS OEWS May 2025 metro estimates (all experience levels, so entry-level offers usually land below the median)."
+    ],
+    "warnings": [],
+    "elapsed_ms": 15,
+    "summary": "Pay percentile: A ~8th, C ~8th, B ~19th",
+    "results": [
+      {
+        "offer_id": "A",
+        "soc_code": "15-2051",
+        "soc_title": "Data Scientists",
+        "soc_match_confidence": 0.7,
+        "soc_match_reason": "'Junior Data Analyst' matched the keyword 'data analyst' \u2192 Data Scientists (SOC 15-2051).",
+        "wages": {
+          "p10": 62830.0,
+          "p25": 69690.0,
+          "p50": 83650.0,
+          "p75": 119690.0,
+          "p90": 134280.0,
+          "mean": 94340.0,
+          "employment": 360.0,
+          "area_name": "Tucson, AZ",
+          "area_level": "metro"
+        },
+        "salary_percentile": 8.2,
+        "label": "below",
+        "position_notes": [
+          "Your base is below the 25th percentile ($69,690) for Data Scientists in Tucson, AZ."
+        ],
+        "culture": {
+          "source": "simulated",
+          "company_found": true,
+          "rating": 3.62,
+          "n_reviews": 40,
+          "themes": {
+            "work_life": 0.35,
+            "compensation": -0.01,
+            "culture": 0.38,
+            "management": 0.27,
+            "growth": 0.16
+          },
+          "pros": [
+            "Summer Fridays are real",
+            "Managers respect PTO",
+            "Collaborative, low-ego culture"
+          ],
+          "cons": [
+            "Pay bands are rigid",
+            "Bonus is unpredictable",
+            "Weekend work is common"
+          ],
+          "summary": "SIMULATED reviews (40) average 3.6/5. Strongest theme: culture; weakest: pay."
+        },
+        "sources": [
+          {
+            "name": "BLS Occupational Employment and Wage Statistics (metro + national)",
+            "data_year": "May 2025",
+            "url": "https://www.bls.gov/oes/tables.htm",
+            "real": true
+          },
+          {
+            "name": "SIMULATED employee reviews (fictional companies)",
+            "data_year": "2026",
+            "url": null,
+            "real": false
+          }
+        ]
+      },
+      {
+        "offer_id": "C",
+        "soc_code": "15-2051",
+        "soc_title": "Data Scientists",
+        "soc_match_confidence": 0.7,
+        "soc_match_reason": "'Analytics Associate' matched the keyword 'analytics associate' \u2192 Data Scientists (SOC 15-2051).",
+        "wages": {
+          "p10": 72190.0,
+          "p25": 85220.0,
+          "p50": 120710.0,
+          "p75": 145500.0,
+          "p90": 180850.0,
+          "mean": 124380.0,
+          "employment": 1990.0,
+          "area_name": "Raleigh-Cary, NC",
+          "area_level": "metro"
+        },
+        "salary_percentile": 7.5,
+        "label": "below",
+        "position_notes": [
+          "Your base is below the 25th percentile ($85,220) for Data Scientists in Raleigh, NC."
+        ],
+        "culture": {
+          "source": "simulated",
+          "company_found": true,
+          "rating": 3.52,
+          "n_reviews": 31,
+          "themes": {
+            "work_life": 0.19,
+            "compensation": -0.02,
+            "culture": 0.24,
+            "management": 0.16,
+            "growth": 0.23
+          },
+          "pros": [
+            "Managers respect PTO",
+            "Good balance outside busy season",
+            "Collaborative, low-ego culture"
+          ],
+          "cons": [
+            "Cost of living outpaces salary",
+            "Expect late nights before deadlines",
+            "Priorities change without explanation"
+          ],
+          "summary": "SIMULATED reviews (31) average 3.5/5. Strongest theme: culture; weakest: pay."
+        },
+        "sources": [
+          {
+            "name": "BLS Occupational Employment and Wage Statistics (metro + national)",
+            "data_year": "May 2025",
+            "url": "https://www.bls.gov/oes/tables.htm",
+            "real": true
+          },
+          {
+            "name": "SIMULATED employee reviews (fictional companies)",
+            "data_year": "2026",
+            "url": null,
+            "real": false
+          }
+        ]
+      },
+      {
+        "offer_id": "B",
+        "soc_code": "15-2051",
+        "soc_title": "Data Scientists",
+        "soc_match_confidence": 0.7,
+        "soc_match_reason": "'Data Analyst I' matched the keyword 'data analyst' \u2192 Data Scientists (SOC 15-2051).",
+        "wages": {
+          "p10": 60580.0,
+          "p25": 72800.0,
+          "p50": 96670.0,
+          "p75": 127250.0,
+          "p90": 157600.0,
+          "mean": 102360.0,
+          "employment": 2270.0,
+          "area_name": "Pittsburgh, PA",
+          "area_level": "metro"
+        },
+        "salary_percentile": 19.1,
+        "label": "below",
+        "position_notes": [
+          "Your base is below the 25th percentile ($72,800) for Data Scientists in Pittsburgh, PA."
+        ],
+        "culture": {
+          "source": "simulated",
+          "company_found": true,
+          "rating": 3.63,
+          "n_reviews": 27,
+          "themes": {
+            "work_life": 0.35,
+            "compensation": 0.33,
+            "culture": 0.26,
+            "management": 0.11,
+            "growth": 0.28
+          },
+          "pros": [
+            "Reasonable hours most weeks",
+            "Generous 401(k) match",
+            "Summer Fridays are real"
+          ],
+          "cons": [
+            "Micromanagement on some teams",
+            "Long hours during crunch",
+            "Base pay lags competitors"
+          ],
+          "summary": "SIMULATED reviews (27) average 3.6/5. Strongest theme: work-life balance; weakest: management."
+        },
+        "sources": [
+          {
+            "name": "BLS Occupational Employment and Wage Statistics (metro + national)",
+            "data_year": "May 2025",
+            "url": "https://www.bls.gov/oes/tables.htm",
+            "real": true
+          },
+          {
+            "name": "SIMULATED employee reviews (fictional companies)",
+            "data_year": "2026",
+            "url": null,
+            "real": false
+          }
+        ]
+      }
+    ]
+  },
+  "parsed_offers": {
+    "A": {
+      "label": "Offer A",
+      "fields": {
+        "company": {
+          "value": "Saguaro Data Works",
+          "status": "stated",
+          "evidence": "Saguaro Data Works - Offer Letter",
+          "note": null
+        },
+        "job_title": {
+          "value": "Junior Data Analyst",
+          "status": "stated",
+          "evidence": "\u2026o join Saguaro Data Works as a Junior Data Analyst in our Tucson, Arizona office! Here's a\u2026",
+          "note": null
+        },
+        "office_city": {
+          "value": "Tucson",
+          "status": "stated",
+          "evidence": "\u2026rks as a Junior Data Analyst in our Tucson, Arizona office! Here's a quick summary: Salary\u2026",
+          "note": null
+        },
+        "office_state": {
+          "value": "AZ",
+          "status": "stated",
+          "evidence": "\u2026rks as a Junior Data Analyst in our Tucson, Arizona office! Here's a quick summary: Salary\u2026",
+          "note": null
+        },
+        "base_salary": {
+          "value": 62000.0,
+          "status": "stated",
+          "evidence": "Salary: $62,000 annually",
+          "note": null
+        },
+        "pay_basis": "annual",
+        "hourly_rate": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "hours_per_week": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "signing_bonus": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "bonus_target_pct": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "bonus_target_amount": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "match_401k": {
+          "value": {
+            "tiers": [
+              {
+                "rate": 1.0,
+                "on_pct": 4.0
+              }
+            ],
+            "nonelective_pct": 0.0,
+            "annual_cap": null,
+            "description": "Employer contributes 100% of the first 4%"
+          },
+          "status": "stated",
+          "evidence": "100% of the first 4%",
+          "note": null
+        },
+        "hsa_employer_annual": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "health_premium_monthly": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "pto_days": {
+          "value": 15.0,
+          "status": "stated",
+          "evidence": "\u2026ch 100% of the first 4% you contribute PTO: 15 days a year, plus your birthday off Start d\u2026",
+          "note": null
+        },
+        "pto_unlimited": false,
+        "relocation": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "equity": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "start_date": {
+          "value": "2026-06-29",
+          "status": "stated",
+          "evidence": "\u2026s a year, plus your birthday off Start date: June 29, 2026 Work style: hybrid (2 days in o\u2026",
+          "note": null
+        },
+        "work_arrangement": {
+          "value": "hybrid",
+          "status": "stated",
+          "evidence": "\u2026off Start date: June 29, 2026 Work style: hybrid (2 days in office) Excited to have you! L\u2026",
+          "note": null
+        }
+      }
+    },
+    "C": {
+      "label": "Offer C",
+      "fields": {
+        "company": {
+          "value": "Oak City Insights",
+          "status": "stated",
+          "evidence": "Oak City Insights // Offer",
+          "note": null
+        },
+        "job_title": {
+          "value": "Analytics Associate",
+          "status": "stated",
+          "evidence": "\u2026y Insights // Offer Riley - Pleased to offer you the Analytics Associate role on our clien\u2026",
+          "note": null
+        },
+        "office_city": {
+          "value": "Raleigh",
+          "status": "stated",
+          "evidence": "\u2026ociate role on our client analytics team in Raleigh, NC. Base salary: $70,000/yr Signing b\u2026",
+          "note": null
+        },
+        "office_state": {
+          "value": "NC",
+          "status": "stated",
+          "evidence": "\u2026ociate role on our client analytics team in Raleigh, NC. Base salary: $70,000/yr Signing b\u2026",
+          "note": null
+        },
+        "base_salary": {
+          "value": 70000.0,
+          "status": "stated",
+          "evidence": "Base salary: $70,000/yr",
+          "note": null
+        },
+        "pay_basis": "annual",
+        "hourly_rate": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "hours_per_week": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "signing_bonus": {
+          "value": 3000.0,
+          "status": "stated",
+          "evidence": "Signing bonus: $3,000",
+          "note": null
+        },
+        "bonus_target_pct": {
+          "value": 7.5,
+          "status": "stated",
+          "evidence": "Annual bonus target: 7.5% of base",
+          "note": null
+        },
+        "bonus_target_amount": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "match_401k": {
+          "value": {
+            "tiers": [
+              {
+                "rate": 1.0,
+                "on_pct": 4.0
+              }
+            ],
+            "nonelective_pct": 0.0,
+            "annual_cap": null,
+            "description": "Employer contributes 100% of the first 4% (immediate vesting)"
+          },
+          "status": "stated",
+          "evidence": "100% of the first 4%",
+          "note": null
+        },
+        "hsa_employer_annual": {
+          "value": 750.0,
+          "status": "stated",
+          "evidence": "HSA: $750 employer contribution each year",
+          "note": null
+        },
+        "health_premium_monthly": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "pto_days": {
+          "value": 18.0,
+          "status": "stated",
+          "evidence": "\u2026: $750 employer contribution each year PTO: 18 days Hybrid - Mon/Wed/Thu in office (Raleig\u2026",
+          "note": null
+        },
+        "pto_unlimited": false,
+        "relocation": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "equity": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "start_date": {
+          "value": "2026-07-13",
+          "status": "stated",
+          "evidence": "\u2026e (Raleigh, 421 Fayetteville St) Start date: July 13, 2026 Best, Hannah Cho - Recruiting,\u2026",
+          "note": null
+        },
+        "work_arrangement": {
+          "value": "hybrid",
+          "status": "stated",
+          "evidence": "\u2026loyer contribution each year PTO: 18 days Hybrid - Mon/Wed/Thu in office (Raleigh, 421 Fay\u2026",
+          "note": null
+        }
+      }
+    },
+    "B": {
+      "label": "Offer B",
+      "fields": {
+        "company": {
+          "value": "Allegheny Analytics",
+          "status": "stated",
+          "evidence": "ALLEGHENY ANALYTICS",
+          "note": null
+        },
+        "job_title": {
+          "value": "Data Analyst I",
+          "status": "stated",
+          "evidence": "\u2026eased to offer you the position of Data Analyst I in our Pittsburgh, Pennsylvania office,\u2026",
+          "note": null
+        },
+        "office_city": {
+          "value": "Pittsburgh",
+          "status": "stated",
+          "evidence": "\u2026sition of Data Analyst I in our Pittsburgh, Pennsylvania office, beginning July 6, 2026. A\u2026",
+          "note": null
+        },
+        "office_state": {
+          "value": "PA",
+          "status": "stated",
+          "evidence": "\u2026sition of Data Analyst I in our Pittsburgh, Pennsylvania office, beginning July 6, 2026. A\u2026",
+          "note": null
+        },
+        "base_salary": {
+          "value": 68000.0,
+          "status": "stated",
+          "evidence": "Annual base salary: $68,000",
+          "note": null
+        },
+        "pay_basis": "annual",
+        "hourly_rate": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "hours_per_week": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "signing_bonus": {
+          "value": 4000.0,
+          "status": "stated",
+          "evidence": "Signing bonus: $4,000 Annual bonus target: 5% of base salary",
+          "note": null
+        },
+        "bonus_target_pct": {
+          "value": 5.0,
+          "status": "stated",
+          "evidence": "Signing bonus: $4,000 Annual bonus target: 5% of base salary",
+          "note": null
+        },
+        "bonus_target_amount": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "match_401k": {
+          "value": {
+            "tiers": [
+              {
+                "rate": 0.5,
+                "on_pct": 6.0
+              }
+            ],
+            "nonelective_pct": 0.0,
+            "annual_cap": null,
+            "description": "Employer contributes 50% of the first 6%"
+          },
+          "status": "stated",
+          "evidence": "50% of employee contributions up to 6%",
+          "note": null
+        },
+        "hsa_employer_annual": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "health_premium_monthly": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "pto_days": {
+          "value": 20.0,
+          "status": "stated",
+          "evidence": "\u2026contributions up to 6% of salary Paid time off: 20 days per year This is an on-site posit\u2026",
+          "note": null
+        },
+        "pto_unlimited": false,
+        "relocation": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "equity": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "start_date": {
+          "value": "2026-07-06",
+          "status": "stated",
+          "evidence": "\u2026Pittsburgh, Pennsylvania office, beginning July 6, 2026. Annual base salary: $68,000 Sign\u2026",
+          "note": null
+        },
+        "work_arrangement": {
+          "value": "onsite",
+          "status": "stated",
+          "evidence": "\u2026aid time off: 20 days per year This is an on-site position. Sincerely, Gwen Hartley, HR Bu\u2026",
+          "note": null
+        }
+      }
+    }
+  }
+}

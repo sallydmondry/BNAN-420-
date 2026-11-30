@@ -1,0 +1,32 @@
+{
+  "parsed_offers": {
+    "A": {
+      "location": {
+        "cbsa": "46060",
+        "metro_name": "Tucson, AZ"
+      }
+    },
+    "C": {
+      "location": {
+        "cbsa": "39580",
+        "metro_name": "Raleigh, NC"
+      }
+    },
+    "B": {
+      "location": {
+        "cbsa": "38300",
+        "metro_name": "Pittsburgh, PA"
+      }
+    }
+  },
+  "user_profile": {
+    "priorities": {
+      "outdoors": 3,
+      "nightlife": 3,
+      "weather": 3,
+      "commute": 3,
+      "family": 3
+    },
+    "home_city": "Phoenix, AZ"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "raw_offers": {
+    "C": {
+      "offer_id": "C",
+      "label": "Offer C",
+      "source": "text",
+      "file_name": null,
+      "media_type": null,
+      "form": null,
+      "text": "Oak City Insights // Offer\n\nRiley -\n\nPleased to offer you the Analytics Associate role on our client analytics team in Raleigh, NC.\n\n   Base salary: $70,000/yr\n   Signing bonus: $3,000\n   Annual bonus target: 7.5% of base\n   401(k): 100% of the first 4% (immediate vesting)\n   HSA: $750 employer contribution each year\n   PTO: 18 days\n   Hybrid - Mon/Wed/Thu in office (Raleigh, 421 Fayetteville St)\n   Start date: July 13, 2026\n\nBest,\nHannah Cho - Recruiting, Oak City Insights\n\n[SIMULATED SAMPLE - fictional company, for demonstration only.]\n"
+    }
+  },
+  "user_profile": {
+    "remote_city": null
+  }
+}

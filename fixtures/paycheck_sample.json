@@ -1,0 +1,226 @@
+{
+  "parsed_offers": {
+    "A": {
+      "fields": {
+        "base_salary": {
+          "value": 62000.0,
+          "status": "stated",
+          "evidence": "Salary: $62,000 annually",
+          "note": null
+        },
+        "signing_bonus": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "bonus_target_pct": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "bonus_target_amount": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "match_401k": {
+          "value": {
+            "tiers": [
+              {
+                "rate": 1.0,
+                "on_pct": 4.0
+              }
+            ],
+            "nonelective_pct": 0.0,
+            "annual_cap": null,
+            "description": "Employer contributes 100% of the first 4%"
+          },
+          "status": "stated",
+          "evidence": "100% of the first 4%",
+          "note": null
+        },
+        "hsa_employer_annual": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "health_premium_monthly": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "relocation": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "equity": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        }
+      },
+      "location": {
+        "state": "AZ",
+        "city": "Tucson"
+      }
+    },
+    "C": {
+      "fields": {
+        "base_salary": {
+          "value": 70000.0,
+          "status": "stated",
+          "evidence": "Base salary: $70,000/yr",
+          "note": null
+        },
+        "signing_bonus": {
+          "value": 3000.0,
+          "status": "stated",
+          "evidence": "Signing bonus: $3,000",
+          "note": null
+        },
+        "bonus_target_pct": {
+          "value": 7.5,
+          "status": "stated",
+          "evidence": "Annual bonus target: 7.5% of base",
+          "note": null
+        },
+        "bonus_target_amount": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "match_401k": {
+          "value": {
+            "tiers": [
+              {
+                "rate": 1.0,
+                "on_pct": 4.0
+              }
+            ],
+            "nonelective_pct": 0.0,
+            "annual_cap": null,
+            "description": "Employer contributes 100% of the first 4% (immediate vesting)"
+          },
+          "status": "stated",
+          "evidence": "100% of the first 4%",
+          "note": null
+        },
+        "hsa_employer_annual": {
+          "value": 750.0,
+          "status": "stated",
+          "evidence": "HSA: $750 employer contribution each year",
+          "note": null
+        },
+        "health_premium_monthly": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "relocation": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "equity": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        }
+      },
+      "location": {
+        "state": "NC",
+        "city": "Raleigh"
+      }
+    },
+    "B": {
+      "fields": {
+        "base_salary": {
+          "value": 68000.0,
+          "status": "stated",
+          "evidence": "Annual base salary: $68,000",
+          "note": null
+        },
+        "signing_bonus": {
+          "value": 4000.0,
+          "status": "stated",
+          "evidence": "Signing bonus: $4,000 Annual bonus target: 5% of base salary",
+          "note": null
+        },
+        "bonus_target_pct": {
+          "value": 5.0,
+          "status": "stated",
+          "evidence": "Signing bonus: $4,000 Annual bonus target: 5% of base salary",
+          "note": null
+        },
+        "bonus_target_amount": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "match_401k": {
+          "value": {
+            "tiers": [
+              {
+                "rate": 0.5,
+                "on_pct": 6.0
+              }
+            ],
+            "nonelective_pct": 0.0,
+            "annual_cap": null,
+            "description": "Employer contributes 50% of the first 6%"
+          },
+          "status": "stated",
+          "evidence": "50% of employee contributions up to 6%",
+          "note": null
+        },
+        "hsa_employer_annual": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "health_premium_monthly": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "relocation": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        },
+        "equity": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": null,
+          "note": null
+        }
+      },
+      "location": {
+        "state": "PA",
+        "city": "Pittsburgh"
+      }
+    }
+  },
+  "user_profile": {
+    "contribution_401k_pct": 6.0,
+    "health_premium_monthly": null,
+    "bonus_payout_pct": 100.0,
+    "annual_raise_pct": 3.0
+  }
+}

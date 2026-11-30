@@ -1,0 +1,1343 @@
+{
+  "parsed_offers": {
+    "A": {
+      "label": "Offer A",
+      "confidence": 0.85,
+      "fields": {
+        "company": {
+          "value": "Saguaro Data Works",
+          "status": "stated",
+          "evidence": "Saguaro Data Works - Offer Letter",
+          "note": null
+        },
+        "job_title": {
+          "value": "Junior Data Analyst",
+          "status": "stated",
+          "evidence": "\u2026o join Saguaro Data Works as a Junior Data Analyst in our Tucson, Arizona office! Here's a\u2026",
+          "note": null
+        },
+        "office_city": {
+          "value": "Tucson",
+          "status": "stated",
+          "evidence": "\u2026rks as a Junior Data Analyst in our Tucson, Arizona office! Here's a quick summary: Salary\u2026",
+          "note": null
+        }
+      },
+      "location": {
+        "metro_name": "Tucson, AZ"
+      }
+    },
+    "C": {
+      "label": "Offer C",
+      "confidence": 1.0,
+      "fields": {
+        "company": {
+          "value": "Oak City Insights",
+          "status": "stated",
+          "evidence": "Oak City Insights // Offer",
+          "note": null
+        },
+        "job_title": {
+          "value": "Analytics Associate",
+          "status": "stated",
+          "evidence": "\u2026y Insights // Offer Riley - Pleased to offer you the Analytics Associate role on our clien\u2026",
+          "note": null
+        },
+        "office_city": {
+          "value": "Raleigh",
+          "status": "stated",
+          "evidence": "\u2026ociate role on our client analytics team in Raleigh, NC. Base salary: $70,000/yr Signing b\u2026",
+          "note": null
+        }
+      },
+      "location": {
+        "metro_name": "Raleigh, NC"
+      }
+    },
+    "B": {
+      "label": "Offer B",
+      "confidence": 1.0,
+      "fields": {
+        "company": {
+          "value": "Allegheny Analytics",
+          "status": "stated",
+          "evidence": "ALLEGHENY ANALYTICS",
+          "note": null
+        },
+        "job_title": {
+          "value": "Data Analyst I",
+          "status": "stated",
+          "evidence": "\u2026eased to offer you the position of Data Analyst I in our Pittsburgh, Pennsylvania office,\u2026",
+          "note": null
+        },
+        "office_city": {
+          "value": "Pittsburgh",
+          "status": "stated",
+          "evidence": "\u2026sition of Data Analyst I in our Pittsburgh, Pennsylvania office, beginning July 6, 2026. A\u2026",
+          "note": null
+        }
+      },
+      "location": {
+        "metro_name": "Pittsburgh, PA"
+      }
+    }
+  },
+  "paychecks": {
+    "agent": "paycheck",
+    "engine": "local",
+    "confidence": 0.95,
+    "log": [
+      "Offer A: AZ taxes computed; take-home $3,863/mo.",
+      "Offer C: NC taxes computed; take-home $4,293/mo.",
+      "Offer B: PA taxes computed; take-home $3,998/mo.",
+      "Used IRS 2026 brackets, the 2026 Social Security wage base, Tax Foundation 2026 state brackets, and curated city income taxes.",
+      "Priced total compensation and re-priced take-home at 0% and 15% 401(k) and 0% and 150% bonus payout for the Decision Strategist's what-if checks."
+    ],
+    "warnings": [],
+    "elapsed_ms": 66,
+    "summary": "Take-home: A $3,863/mo, C $4,293/mo, B $3,998/mo",
+    "tax_year": 2026,
+    "results": [
+      {
+        "offer_id": "A",
+        "computed": true,
+        "gross_salary": 62000.0,
+        "pretax_401k": 3720.0,
+        "pretax_health": 1440.0,
+        "health_premium_basis": "KFF 2025 national average (not stated in offer)",
+        "federal_taxable_income": 40740.0,
+        "federal_tax": 4640.8,
+        "social_security_tax": 3754.72,
+        "medicare_tax": 878.12,
+        "state_tax": 1212.25,
+        "state_taxable_income": 48490.0,
+        "local_tax": 0.0,
+        "local_tax_name": null,
+        "total_tax": 10485.89,
+        "take_home_annual": 46354.11,
+        "take_home_monthly": 3862.84,
+        "effective_rate": 0.1691,
+        "marginal_rate": 0.2215,
+        "lines": [
+          {
+            "label": "Pre-tax 401(k)",
+            "annual": 3720.0,
+            "formula": "6% \u00d7 $62,000 (cap $24,500)",
+            "source": {
+              "name": "IRS Notice 2025-67 (2026 401(k) elective deferral limit $24,500)",
+              "data_year": "2026",
+              "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+              "real": true
+            }
+          },
+          {
+            "label": "Pre-tax health premium",
+            "annual": 1440.0,
+            "formula": "Section 125 premium you entered (or KFF 2025 average)",
+            "source": {
+              "name": "KFF 2025 Employer Health Benefits Survey: average worker contribution, single coverage",
+              "data_year": "2025",
+              "url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/",
+              "real": true
+            }
+          },
+          {
+            "label": "Federal income tax",
+            "annual": 4640.8,
+            "formula": "($56,840 wages \u2212 $16,100 standard deduction) = $40,740 on 2026 single brackets",
+            "source": {
+              "name": "IRS Rev. Proc. 2025-32, Sec. 4.01 Table 3 and Sec. 4.15",
+              "data_year": "TY2026",
+              "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+              "real": true
+            }
+          },
+          {
+            "label": "Social Security (6.2%)",
+            "annual": 3754.72,
+            "formula": "6.2% \u00d7 $60,560 (wage base $184,500)",
+            "source": {
+              "name": "IRS Publication 15 (2026), Social security and Medicare tax",
+              "data_year": "2026",
+              "url": "https://www.irs.gov/pub/irs-pdf/p15.pdf",
+              "real": true
+            }
+          },
+          {
+            "label": "Medicare (1.45%)",
+            "annual": 878.12,
+            "formula": "1.45% \u00d7 $60,560",
+            "source": {
+              "name": "IRS Publication 15 (2026), Social security and Medicare tax",
+              "data_year": "2026",
+              "url": "https://www.irs.gov/pub/irs-pdf/p15.pdf",
+              "real": true
+            }
+          },
+          {
+            "label": "AZ income tax",
+            "annual": 1212.25,
+            "formula": "($56,840 state wages \u2212 $8,350 std deduction \u2212 $0 exemption) = $48,490 taxed on AZ 2026 single brackets",
+            "source": {
+              "name": "Tax Foundation, State Individual Income Tax Rates and Brackets, 2026 (single filer columns)",
+              "data_year": "TY2026",
+              "url": "https://taxfoundation.org/wp-content/uploads/2026/02/2026-State-Individual-Income-Tax-Rates-Brackets.xlsx",
+              "real": true
+            }
+          }
+        ],
+        "assumptions": [
+          "Tax year 2026, single filer, standard deduction, no other income, no dependents.",
+          "You live in the office city, so resident state/local rates apply.",
+          "State disability / paid-leave payroll contributions (0\u20131.3% in some states) are not included.",
+          "Estimates for comparison only \u2014 not tax advice."
+        ],
+        "comp_1yr": 64480.0,
+        "comp_3yr": 199301.23,
+        "comp_breakdown": {
+          "base": 62000.0,
+          "signing_bonus": 0.0,
+          "expected_bonus": 0.0,
+          "employer_401k": 2480.0,
+          "employer_hsa": 0.0,
+          "relocation": 0.0,
+          "equity_per_year": 0.0
+        },
+        "employer_401k_match_annual": 2480.0,
+        "scenarios": [
+          {
+            "lever": "contribution_401k",
+            "value": 0.0,
+            "take_home_monthly": 4127.89,
+            "taxes_monthly": 918.77,
+            "pretax_savings_monthly": 120.0,
+            "comp_1yr": 62000.0,
+            "comp_3yr": 191635.8
+          },
+          {
+            "lever": "contribution_401k",
+            "value": 15.0,
+            "take_home_monthly": 3465.27,
+            "taxes_monthly": 806.4,
+            "pretax_savings_monthly": 895.0,
+            "comp_1yr": 64480.0,
+            "comp_3yr": 199301.23
+          },
+          {
+            "lever": "bonus_payout",
+            "value": 0.0,
+            "take_home_monthly": 3862.84,
+            "taxes_monthly": 873.82,
+            "pretax_savings_monthly": 430.0,
+            "comp_1yr": 64480.0,
+            "comp_3yr": 199301.23
+          },
+          {
+            "lever": "bonus_payout",
+            "value": 150.0,
+            "take_home_monthly": 3862.84,
+            "taxes_monthly": 873.82,
+            "pretax_savings_monthly": 430.0,
+            "comp_1yr": 64480.0,
+            "comp_3yr": 199301.23
+          }
+        ],
+        "explanation": "Of your $62,000 salary in Tucson, AZ, about $10,486 a year (16.9%) goes to taxes: $4,641 federal income tax, $4,633 Social Security and Medicare and $1,212 AZ state income tax. After taxes and $5,160 of pre-tax 401(k) and health premiums, you take home about $3,863 a month."
+      },
+      {
+        "offer_id": "C",
+        "computed": true,
+        "gross_salary": 70000.0,
+        "pretax_401k": 4200.0,
+        "pretax_health": 1440.0,
+        "health_premium_basis": "KFF 2025 national average (not stated in offer)",
+        "federal_taxable_income": 48260.0,
+        "federal_tax": 5543.2,
+        "social_security_tax": 4250.72,
+        "medicare_tax": 994.12,
+        "state_tax": 2059.24,
+        "state_taxable_income": 51610.0,
+        "local_tax": 0.0,
+        "local_tax_name": null,
+        "total_tax": 12847.28,
+        "take_home_annual": 51512.72,
+        "take_home_monthly": 4292.73,
+        "effective_rate": 0.1835,
+        "marginal_rate": 0.2364,
+        "lines": [
+          {
+            "label": "Pre-tax 401(k)",
+            "annual": 4200.0,
+            "formula": "6% \u00d7 $70,000 (cap $24,500)",
+            "source": {
+              "name": "IRS Notice 2025-67 (2026 401(k) elective deferral limit $24,500)",
+              "data_year": "2026",
+              "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+              "real": true
+            }
+          },
+          {
+            "label": "Pre-tax health premium",
+            "annual": 1440.0,
+            "formula": "Section 125 premium you entered (or KFF 2025 average)",
+            "source": {
+              "name": "KFF 2025 Employer Health Benefits Survey: average worker contribution, single coverage",
+              "data_year": "2025",
+              "url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/",
+              "real": true
+            }
+          },
+          {
+            "label": "Federal income tax",
+            "annual": 5543.2,
+            "formula": "($64,360 wages \u2212 $16,100 standard deduction) = $48,260 on 2026 single brackets",
+            "source": {
+              "name": "IRS Rev. Proc. 2025-32, Sec. 4.01 Table 3 and Sec. 4.15",
+              "data_year": "TY2026",
+              "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+              "real": true
+            }
+          },
+          {
+            "label": "Social Security (6.2%)",
+            "annual": 4250.72,
+            "formula": "6.2% \u00d7 $68,560 (wage base $184,500)",
+            "source": {
+              "name": "IRS Publication 15 (2026), Social security and Medicare tax",
+              "data_year": "2026",
+              "url": "https://www.irs.gov/pub/irs-pdf/p15.pdf",
+              "real": true
+            }
+          },
+          {
+            "label": "Medicare (1.45%)",
+            "annual": 994.12,
+            "formula": "1.45% \u00d7 $68,560",
+            "source": {
+              "name": "IRS Publication 15 (2026), Social security and Medicare tax",
+              "data_year": "2026",
+              "url": "https://www.irs.gov/pub/irs-pdf/p15.pdf",
+              "real": true
+            }
+          },
+          {
+            "label": "NC income tax",
+            "annual": 2059.24,
+            "formula": "($64,360 state wages \u2212 $12,750 std deduction \u2212 $0 exemption) = $51,610 taxed on NC 2026 single brackets",
+            "source": {
+              "name": "Tax Foundation, State Individual Income Tax Rates and Brackets, 2026 (single filer columns)",
+              "data_year": "TY2026",
+              "url": "https://taxfoundation.org/wp-content/uploads/2026/02/2026-State-Individual-Income-Tax-Rates-Brackets.xlsx",
+              "real": true
+            }
+          }
+        ],
+        "assumptions": [
+          "Tax year 2026, single filer, standard deduction, no other income, no dependents.",
+          "You live in the office city, so resident state/local rates apply.",
+          "State disability / paid-leave payroll contributions (0\u20131.3% in some states) are not included.",
+          "Estimates for comparison only \u2014 not tax advice."
+        ],
+        "comp_1yr": 81800.0,
+        "comp_3yr": 246494.74,
+        "comp_breakdown": {
+          "base": 70000.0,
+          "signing_bonus": 3000.0,
+          "expected_bonus": 5250.0,
+          "employer_401k": 2800.0,
+          "employer_hsa": 750.0,
+          "relocation": 0.0,
+          "equity_per_year": 0.0
+        },
+        "employer_401k_match_annual": 2800.0,
+        "scenarios": [
+          {
+            "lever": "contribution_401k",
+            "value": 0.0,
+            "take_home_monthly": 4569.6,
+            "taxes_monthly": 1143.74,
+            "pretax_savings_monthly": 120.0,
+            "comp_1yr": 79000.0,
+            "comp_3yr": 237840.23
+          },
+          {
+            "lever": "contribution_401k",
+            "value": 15.0,
+            "take_home_monthly": 3851.67,
+            "taxes_monthly": 986.66,
+            "pretax_savings_monthly": 995.0,
+            "comp_1yr": 81800.0,
+            "comp_3yr": 246494.74
+          },
+          {
+            "lever": "bonus_payout",
+            "value": 0.0,
+            "take_home_monthly": 4292.73,
+            "taxes_monthly": 1070.61,
+            "pretax_savings_monthly": 470.0,
+            "comp_1yr": 76550.0,
+            "comp_3yr": 230267.52
+          },
+          {
+            "lever": "bonus_payout",
+            "value": 150.0,
+            "take_home_monthly": 4292.73,
+            "taxes_monthly": 1070.61,
+            "pretax_savings_monthly": 470.0,
+            "comp_1yr": 84425.0,
+            "comp_3yr": 254608.36
+          }
+        ],
+        "explanation": "Of your $70,000 salary in Raleigh, NC, about $12,847 a year (18.4%) goes to taxes: $5,543 federal income tax, $5,245 Social Security and Medicare and $2,059 NC state income tax. After taxes and $5,640 of pre-tax 401(k) and health premiums, you take home about $4,293 a month."
+      },
+      {
+        "offer_id": "B",
+        "computed": true,
+        "gross_salary": 68000.0,
+        "pretax_401k": 4080.0,
+        "pretax_health": 1440.0,
+        "health_premium_basis": "KFF 2025 national average (not stated in offer)",
+        "federal_taxable_income": 46380.0,
+        "federal_tax": 5317.6,
+        "social_security_tax": 4126.72,
+        "medicare_tax": 965.12,
+        "state_tax": 2043.39,
+        "state_taxable_income": 66560.0,
+        "local_tax": 2048.8,
+        "local_tax_name": "Pittsburgh Earned Income Tax (1% city + 2% school) + $52 LST",
+        "total_tax": 14501.63,
+        "take_home_annual": 47978.37,
+        "take_home_monthly": 3998.2,
+        "effective_rate": 0.2133,
+        "marginal_rate": 0.2572,
+        "lines": [
+          {
+            "label": "Pre-tax 401(k)",
+            "annual": 4080.0,
+            "formula": "6% \u00d7 $68,000 (cap $24,500)",
+            "source": {
+              "name": "IRS Notice 2025-67 (2026 401(k) elective deferral limit $24,500)",
+              "data_year": "2026",
+              "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+              "real": true
+            }
+          },
+          {
+            "label": "Pre-tax health premium",
+            "annual": 1440.0,
+            "formula": "Section 125 premium you entered (or KFF 2025 average)",
+            "source": {
+              "name": "KFF 2025 Employer Health Benefits Survey: average worker contribution, single coverage",
+              "data_year": "2025",
+              "url": "https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/",
+              "real": true
+            }
+          },
+          {
+            "label": "Federal income tax",
+            "annual": 5317.6,
+            "formula": "($62,480 wages \u2212 $16,100 standard deduction) = $46,380 on 2026 single brackets",
+            "source": {
+              "name": "IRS Rev. Proc. 2025-32, Sec. 4.01 Table 3 and Sec. 4.15",
+              "data_year": "TY2026",
+              "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+              "real": true
+            }
+          },
+          {
+            "label": "Social Security (6.2%)",
+            "annual": 4126.72,
+            "formula": "6.2% \u00d7 $66,560 (wage base $184,500)",
+            "source": {
+              "name": "IRS Publication 15 (2026), Social security and Medicare tax",
+              "data_year": "2026",
+              "url": "https://www.irs.gov/pub/irs-pdf/p15.pdf",
+              "real": true
+            }
+          },
+          {
+            "label": "Medicare (1.45%)",
+            "annual": 965.12,
+            "formula": "1.45% \u00d7 $66,560",
+            "source": {
+              "name": "IRS Publication 15 (2026), Social security and Medicare tax",
+              "data_year": "2026",
+              "url": "https://www.irs.gov/pub/irs-pdf/p15.pdf",
+              "real": true
+            }
+          },
+          {
+            "label": "PA income tax",
+            "annual": 2043.39,
+            "formula": "($66,560 state wages \u2212 $0 std deduction \u2212 $0 exemption) = $66,560 taxed on PA 2026 single brackets",
+            "source": {
+              "name": "Tax Foundation, State Individual Income Tax Rates and Brackets, 2026 (single filer columns)",
+              "data_year": "TY2026",
+              "url": "https://taxfoundation.org/wp-content/uploads/2026/02/2026-State-Individual-Income-Tax-Rates-Brackets.xlsx",
+              "real": true
+            }
+          },
+          {
+            "label": "Local income tax",
+            "annual": 2048.8,
+            "formula": "Pittsburgh Earned Income Tax (1% city + 2% school) + $52 LST: gross wages (401(k) not excluded) $66,560 \u00d7 rate(s) + $52 flat",
+            "source": {
+              "name": "Pittsburgh Earned Income Tax (1% city + 2% school) + $52 LST (pittsburghpa.gov tax page: resident 3% total; LST $52)",
+              "data_year": "2026",
+              "url": "https://www.pittsburghpa.gov/City-Government/Finances/Taxes",
+              "real": true
+            }
+          }
+        ],
+        "assumptions": [
+          "Tax year 2026, single filer, standard deduction, no other income, no dependents.",
+          "You live in the office city, so resident state/local rates apply.",
+          "State disability / paid-leave payroll contributions (0\u20131.3% in some states) are not included.",
+          "Estimates for comparison only \u2014 not tax advice."
+        ],
+        "comp_1yr": 77440.0,
+        "comp_3yr": 230995.7,
+        "comp_breakdown": {
+          "base": 68000.0,
+          "signing_bonus": 4000.0,
+          "expected_bonus": 3400.0,
+          "employer_401k": 2040.0,
+          "employer_hsa": 0.0,
+          "relocation": 0.0,
+          "equity_per_year": 0.0
+        },
+        "employer_401k_match_annual": 2040.0,
+        "scenarios": [
+          {
+            "lever": "contribution_401k",
+            "value": 0.0,
+            "take_home_monthly": 4296.9,
+            "taxes_monthly": 1249.77,
+            "pretax_savings_monthly": 120.0,
+            "comp_1yr": 75400.0,
+            "comp_3yr": 224690.26
+          },
+          {
+            "lever": "contribution_401k",
+            "value": 15.0,
+            "take_home_monthly": 3549.4,
+            "taxes_monthly": 1147.27,
+            "pretax_savings_monthly": 970.0,
+            "comp_1yr": 77440.0,
+            "comp_3yr": 230995.7
+          },
+          {
+            "lever": "bonus_payout",
+            "value": 0.0,
+            "take_home_monthly": 3998.2,
+            "taxes_monthly": 1208.47,
+            "pretax_savings_monthly": 460.0,
+            "comp_1yr": 74040.0,
+            "comp_3yr": 220486.64
+          },
+          {
+            "lever": "bonus_payout",
+            "value": 150.0,
+            "take_home_monthly": 3998.2,
+            "taxes_monthly": 1208.47,
+            "pretax_savings_monthly": 460.0,
+            "comp_1yr": 79140.0,
+            "comp_3yr": 236250.23
+          }
+        ],
+        "explanation": "Of your $68,000 salary in Pittsburgh, PA, about $14,502 a year (21.3%) goes to taxes: $5,318 federal income tax, $5,092 Social Security and Medicare, $2,043 PA state income tax and $2,049 Pittsburgh Earned Income Tax (1% city + 2% school) + $52 LST. After taxes and $5,520 of pre-tax 401(k) and health premiums, you take home about $3,998 a month."
+      }
+    ]
+  },
+  "city_budgets": {
+    "agent": "cost_of_living",
+    "engine": "local",
+    "confidence": 0.85,
+    "log": [
+      "Offer A: Tucson, AZ rent $1,298/mo + living $1,584/mo.",
+      "Offer C: Raleigh, NC rent $1,457/mo + living $1,585/mo.",
+      "Offer B: Pittsburgh, PA rent $1,214/mo + living $1,629/mo.",
+      "Rent = Zillow ZORI (latest month) scaled by Census ACS 2024 bedroom medians; living costs = BLS CE 2025 spending \u00d7 BEA 2024 Regional Price Parities.",
+      "Also priced each city for living with roommates for the Decision Strategist's what-if checks."
+    ],
+    "warnings": [],
+    "elapsed_ms": 4,
+    "summary": "Budgets: A $2,881/mo, C $3,042/mo, B $2,843/mo",
+    "budgets": [
+      {
+        "offer_id": "A",
+        "computed": true,
+        "cbsa": "46060",
+        "metro_name": "Tucson, AZ",
+        "housing": "alone",
+        "bedrooms": 1,
+        "share_divisor": 1,
+        "rent_adjust_pct": 0.0,
+        "rent_monthly": 1297.83,
+        "living_costs_monthly": 1583.65,
+        "total_monthly": 2881.48,
+        "loans_monthly": 300.0,
+        "extras_monthly": 0.0,
+        "all_in_monthly": 3181.48,
+        "lines": [
+          {
+            "key": "rent",
+            "label": "Rent (1-bedroom)",
+            "monthly": 1297.83,
+            "formula": "Zillow ZORI $1,490 (2026-10) \u00d7 ACS 1-bedroom median $1,132 \u00f7 ACS all-units median $1,300 = $1,298/mo for the whole unit = $1,298/mo",
+            "source": {
+              "name": "Zillow Observed Rent Index (ZORI), all homes, smoothed",
+              "data_year": "2026-10",
+              "url": "https://files.zillowstatic.com/research/public_csvs/zori/Metro_zori_uc_sfrcondomfr_sm_month.csv",
+              "real": true
+            }
+          },
+          {
+            "key": "groceries",
+            "label": "Groceries",
+            "monthly": 271.47,
+            "formula": "BLS CE $3,385/yr (one-person household) \u00d7 BEA RPP goods 96.2 \u00f7 100 \u00f7 12 = $271/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "transportation",
+            "label": "Transportation",
+            "monthly": 573.14,
+            "formula": "BLS CE $7,098/yr (one-person household) \u00d7 BEA RPP all items 96.9 \u00f7 100 \u00f7 12 = $573/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "utilities",
+            "label": "Utilities & phone",
+            "monthly": 236.48,
+            "formula": "BLS CE $3,170/yr (one-person household) \u00d7 BEA RPP utilities 89.5 \u00f7 100 \u00f7 12 = $236/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "dining_fun",
+            "label": "Dining out & entertainment",
+            "monthly": 379.05,
+            "formula": "BLS CE $4,556/yr (one-person household) \u00d7 BEA RPP services 99.8 \u00f7 100 \u00f7 12 = $379/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "personal",
+            "label": "Clothing & personal care",
+            "monthly": 123.5,
+            "formula": "BLS CE $1,540/yr (one-person household) \u00d7 BEA RPP goods 96.2 \u00f7 100 \u00f7 12 = $124/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "loans",
+            "label": "Student loans",
+            "monthly": 300.0,
+            "formula": "You entered this; it is the same in every city",
+            "source": null
+          }
+        ],
+        "rpp_all": 96.896,
+        "rpp_housing": 91.765,
+        "zori_typical_rent": 1490.44,
+        "zori_yoy_pct": 2.22,
+        "alternative": {
+          "housing": "roommates",
+          "rent_monthly": 768.15,
+          "living_costs_monthly": 1538.25
+        },
+        "explanation": "In Tucson, AZ, rent for a 1-bedroom on your own runs about $1,298 a month, and everyday costs (food, transportation, utilities, fun and personal care) add about $1,584, for $2,881 total. Overall prices are 3% below the U.S. average, and housing is 8% below average. Typical asking rents changed +2.2% over the past year."
+      },
+      {
+        "offer_id": "C",
+        "computed": true,
+        "cbsa": "39580",
+        "metro_name": "Raleigh, NC",
+        "housing": "alone",
+        "bedrooms": 1,
+        "share_divisor": 1,
+        "rent_adjust_pct": 0.0,
+        "rent_monthly": 1457.17,
+        "living_costs_monthly": 1584.93,
+        "total_monthly": 3042.1,
+        "loans_monthly": 300.0,
+        "extras_monthly": 0.0,
+        "all_in_monthly": 3342.1,
+        "lines": [
+          {
+            "key": "rent",
+            "label": "Rent (1-bedroom)",
+            "monthly": 1457.17,
+            "formula": "Zillow ZORI $1,658 (2026-10) \u00d7 ACS 1-bedroom median $1,471 \u00f7 ACS all-units median $1,674 = $1,457/mo for the whole unit = $1,457/mo",
+            "source": {
+              "name": "Zillow Observed Rent Index (ZORI), all homes, smoothed",
+              "data_year": "2026-10",
+              "url": "https://files.zillowstatic.com/research/public_csvs/zori/Metro_zori_uc_sfrcondomfr_sm_month.csv",
+              "real": true
+            }
+          },
+          {
+            "key": "groceries",
+            "label": "Groceries",
+            "monthly": 272.55,
+            "formula": "BLS CE $3,385/yr (one-person household) \u00d7 BEA RPP goods 96.6 \u00f7 100 \u00f7 12 = $273/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "transportation",
+            "label": "Transportation",
+            "monthly": 580.6,
+            "formula": "BLS CE $7,098/yr (one-person household) \u00d7 BEA RPP all items 98.2 \u00f7 100 \u00f7 12 = $581/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "utilities",
+            "label": "Utilities & phone",
+            "monthly": 235.0,
+            "formula": "BLS CE $3,170/yr (one-person household) \u00d7 BEA RPP utilities 89.0 \u00f7 100 \u00f7 12 = $235/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "dining_fun",
+            "label": "Dining out & entertainment",
+            "monthly": 372.78,
+            "formula": "BLS CE $4,556/yr (one-person household) \u00d7 BEA RPP services 98.2 \u00f7 100 \u00f7 12 = $373/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "personal",
+            "label": "Clothing & personal care",
+            "monthly": 124.0,
+            "formula": "BLS CE $1,540/yr (one-person household) \u00d7 BEA RPP goods 96.6 \u00f7 100 \u00f7 12 = $124/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "loans",
+            "label": "Student loans",
+            "monthly": 300.0,
+            "formula": "You entered this; it is the same in every city",
+            "source": null
+          }
+        ],
+        "rpp_all": 98.157,
+        "rpp_housing": 103.476,
+        "zori_typical_rent": 1658.26,
+        "zori_yoy_pct": 1.88,
+        "alternative": {
+          "housing": "roommates",
+          "rent_monthly": 817.74,
+          "living_costs_monthly": 1539.82
+        },
+        "explanation": "In Raleigh, NC, rent for a 1-bedroom on your own runs about $1,457 a month, and everyday costs (food, transportation, utilities, fun and personal care) add about $1,585, for $3,042 total. Overall prices are 2% below the U.S. average, and housing is 3% above average. Typical asking rents changed +1.9% over the past year."
+      },
+      {
+        "offer_id": "B",
+        "computed": true,
+        "cbsa": "38300",
+        "metro_name": "Pittsburgh, PA",
+        "housing": "alone",
+        "bedrooms": 1,
+        "share_divisor": 1,
+        "rent_adjust_pct": 0.0,
+        "rent_monthly": 1214.35,
+        "living_costs_monthly": 1628.77,
+        "total_monthly": 2843.12,
+        "loans_monthly": 300.0,
+        "extras_monthly": 0.0,
+        "all_in_monthly": 3143.12,
+        "lines": [
+          {
+            "key": "rent",
+            "label": "Rent (1-bedroom)",
+            "monthly": 1214.35,
+            "formula": "Zillow ZORI $1,478 (2026-10) \u00d7 ACS 1-bedroom median $890 \u00f7 ACS all-units median $1,083 = $1,214/mo for the whole unit = $1,214/mo",
+            "source": {
+              "name": "Zillow Observed Rent Index (ZORI), all homes, smoothed",
+              "data_year": "2026-10",
+              "url": "https://files.zillowstatic.com/research/public_csvs/zori/Metro_zori_uc_sfrcondomfr_sm_month.csv",
+              "real": true
+            }
+          },
+          {
+            "key": "groceries",
+            "label": "Groceries",
+            "monthly": 284.01,
+            "formula": "BLS CE $3,385/yr (one-person household) \u00d7 BEA RPP goods 100.7 \u00f7 100 \u00f7 12 = $284/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "transportation",
+            "label": "Transportation",
+            "monthly": 559.98,
+            "formula": "BLS CE $7,098/yr (one-person household) \u00d7 BEA RPP all items 94.7 \u00f7 100 \u00f7 12 = $560/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "utilities",
+            "label": "Utilities & phone",
+            "monthly": 284.54,
+            "formula": "BLS CE $3,170/yr (one-person household) \u00d7 BEA RPP utilities 107.7 \u00f7 100 \u00f7 12 = $285/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "dining_fun",
+            "label": "Dining out & entertainment",
+            "monthly": 371.03,
+            "formula": "BLS CE $4,556/yr (one-person household) \u00d7 BEA RPP services 97.7 \u00f7 100 \u00f7 12 = $371/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "personal",
+            "label": "Clothing & personal care",
+            "monthly": 129.21,
+            "formula": "BLS CE $1,540/yr (one-person household) \u00d7 BEA RPP goods 100.7 \u00f7 100 \u00f7 12 = $129/mo",
+            "source": {
+              "name": "BLS Consumer Expenditure Survey 2025 \u00d7 BEA Regional Price Parities (2024 RPP)",
+              "data_year": "2025",
+              "url": "https://www.bls.gov/cex/tables.htm",
+              "real": true
+            }
+          },
+          {
+            "key": "loans",
+            "label": "Student loans",
+            "monthly": 300.0,
+            "formula": "You entered this; it is the same in every city",
+            "source": null
+          }
+        ],
+        "rpp_all": 94.671,
+        "rpp_housing": 71.986,
+        "zori_typical_rent": 1477.69,
+        "zori_yoy_pct": 3.78,
+        "alternative": {
+          "housing": "roommates",
+          "rent_monthly": 765.45,
+          "living_costs_monthly": 1574.15
+        },
+        "explanation": "In Pittsburgh, PA, rent for a 1-bedroom on your own runs about $1,214 a month, and everyday costs (food, transportation, utilities, fun and personal care) add about $1,629, for $2,843 total. Overall prices are 5% below the U.S. average, and housing is 28% below average. Typical asking rents changed +3.8% over the past year."
+      }
+    ]
+  },
+  "market_benchmarks": {
+    "agent": "market",
+    "engine": "local",
+    "confidence": 0.7,
+    "log": [
+      "Offer A: Data Scientists \u2192 salary at ~8th percentile in Tucson, AZ.",
+      "Offer A: culture from 40 SIMULATED reviews.",
+      "Offer C: Data Scientists \u2192 salary at ~8th percentile in Raleigh-Cary, NC.",
+      "Offer C: culture from 31 SIMULATED reviews.",
+      "Offer B: Data Scientists \u2192 salary at ~19th percentile in Pittsburgh, PA.",
+      "Offer B: culture from 27 SIMULATED reviews.",
+      "Wages: BLS OEWS May 2025 metro estimates (all experience levels, so entry-level offers usually land below the median)."
+    ],
+    "warnings": [],
+    "elapsed_ms": 15,
+    "summary": "Pay percentile: A ~8th, C ~8th, B ~19th",
+    "results": [
+      {
+        "offer_id": "A",
+        "soc_code": "15-2051",
+        "soc_title": "Data Scientists",
+        "soc_match_confidence": 0.7,
+        "soc_match_reason": "'Junior Data Analyst' matched the keyword 'data analyst' \u2192 Data Scientists (SOC 15-2051).",
+        "wages": {
+          "p10": 62830.0,
+          "p25": 69690.0,
+          "p50": 83650.0,
+          "p75": 119690.0,
+          "p90": 134280.0,
+          "mean": 94340.0,
+          "employment": 360.0,
+          "area_name": "Tucson, AZ",
+          "area_level": "metro"
+        },
+        "salary_percentile": 8.2,
+        "label": "below",
+        "position_notes": [
+          "Your base is below the 25th percentile ($69,690) for Data Scientists in Tucson, AZ."
+        ],
+        "culture": {
+          "source": "simulated",
+          "company_found": true,
+          "rating": 3.62,
+          "n_reviews": 40,
+          "themes": {
+            "work_life": 0.35,
+            "compensation": -0.01,
+            "culture": 0.38,
+            "management": 0.27,
+            "growth": 0.16
+          },
+          "pros": [
+            "Summer Fridays are real",
+            "Managers respect PTO",
+            "Collaborative, low-ego culture"
+          ],
+          "cons": [
+            "Pay bands are rigid",
+            "Bonus is unpredictable",
+            "Weekend work is common"
+          ],
+          "summary": "SIMULATED reviews (40) average 3.6/5. Strongest theme: culture; weakest: pay."
+        },
+        "sources": [
+          {
+            "name": "BLS Occupational Employment and Wage Statistics (metro + national)",
+            "data_year": "May 2025",
+            "url": "https://www.bls.gov/oes/tables.htm",
+            "real": true
+          },
+          {
+            "name": "SIMULATED employee reviews (fictional companies)",
+            "data_year": "2026",
+            "url": null,
+            "real": false
+          }
+        ]
+      },
+      {
+        "offer_id": "C",
+        "soc_code": "15-2051",
+        "soc_title": "Data Scientists",
+        "soc_match_confidence": 0.7,
+        "soc_match_reason": "'Analytics Associate' matched the keyword 'analytics associate' \u2192 Data Scientists (SOC 15-2051).",
+        "wages": {
+          "p10": 72190.0,
+          "p25": 85220.0,
+          "p50": 120710.0,
+          "p75": 145500.0,
+          "p90": 180850.0,
+          "mean": 124380.0,
+          "employment": 1990.0,
+          "area_name": "Raleigh-Cary, NC",
+          "area_level": "metro"
+        },
+        "salary_percentile": 7.5,
+        "label": "below",
+        "position_notes": [
+          "Your base is below the 25th percentile ($85,220) for Data Scientists in Raleigh, NC."
+        ],
+        "culture": {
+          "source": "simulated",
+          "company_found": true,
+          "rating": 3.52,
+          "n_reviews": 31,
+          "themes": {
+            "work_life": 0.19,
+            "compensation": -0.02,
+            "culture": 0.24,
+            "management": 0.16,
+            "growth": 0.23
+          },
+          "pros": [
+            "Managers respect PTO",
+            "Good balance outside busy season",
+            "Collaborative, low-ego culture"
+          ],
+          "cons": [
+            "Cost of living outpaces salary",
+            "Expect late nights before deadlines",
+            "Priorities change without explanation"
+          ],
+          "summary": "SIMULATED reviews (31) average 3.5/5. Strongest theme: culture; weakest: pay."
+        },
+        "sources": [
+          {
+            "name": "BLS Occupational Employment and Wage Statistics (metro + national)",
+            "data_year": "May 2025",
+            "url": "https://www.bls.gov/oes/tables.htm",
+            "real": true
+          },
+          {
+            "name": "SIMULATED employee reviews (fictional companies)",
+            "data_year": "2026",
+            "url": null,
+            "real": false
+          }
+        ]
+      },
+      {
+        "offer_id": "B",
+        "soc_code": "15-2051",
+        "soc_title": "Data Scientists",
+        "soc_match_confidence": 0.7,
+        "soc_match_reason": "'Data Analyst I' matched the keyword 'data analyst' \u2192 Data Scientists (SOC 15-2051).",
+        "wages": {
+          "p10": 60580.0,
+          "p25": 72800.0,
+          "p50": 96670.0,
+          "p75": 127250.0,
+          "p90": 157600.0,
+          "mean": 102360.0,
+          "employment": 2270.0,
+          "area_name": "Pittsburgh, PA",
+          "area_level": "metro"
+        },
+        "salary_percentile": 19.1,
+        "label": "below",
+        "position_notes": [
+          "Your base is below the 25th percentile ($72,800) for Data Scientists in Pittsburgh, PA."
+        ],
+        "culture": {
+          "source": "simulated",
+          "company_found": true,
+          "rating": 3.63,
+          "n_reviews": 27,
+          "themes": {
+            "work_life": 0.35,
+            "compensation": 0.33,
+            "culture": 0.26,
+            "management": 0.11,
+            "growth": 0.28
+          },
+          "pros": [
+            "Reasonable hours most weeks",
+            "Generous 401(k) match",
+            "Summer Fridays are real"
+          ],
+          "cons": [
+            "Micromanagement on some teams",
+            "Long hours during crunch",
+            "Base pay lags competitors"
+          ],
+          "summary": "SIMULATED reviews (27) average 3.6/5. Strongest theme: work-life balance; weakest: management."
+        },
+        "sources": [
+          {
+            "name": "BLS Occupational Employment and Wage Statistics (metro + national)",
+            "data_year": "May 2025",
+            "url": "https://www.bls.gov/oes/tables.htm",
+            "real": true
+          },
+          {
+            "name": "SIMULATED employee reviews (fictional companies)",
+            "data_year": "2026",
+            "url": null,
+            "real": false
+          }
+        ]
+      }
+    ]
+  },
+  "lifestyle_scores": {
+    "agent": "lifestyle",
+    "engine": "local",
+    "confidence": 0.9,
+    "log": [
+      "Offer A: Tucson, AZ lifestyle fit 56.0/100.",
+      "Offer C: Raleigh, NC lifestyle fit 44.4/100.",
+      "Offer B: Pittsburgh, PA lifestyle fit 39.9/100.",
+      "Scores are percentile ranks among TrueOffer's 52 metros, weighted by your 0\u20135 priorities."
+    ],
+    "warnings": [],
+    "elapsed_ms": 44,
+    "summary": "Fit: A 56/100, C 44/100, B 40/100",
+    "results": [
+      {
+        "offer_id": "A",
+        "computed": true,
+        "metro_name": "Tucson, AZ",
+        "dimensions": [
+          {
+            "dimension": "outdoors",
+            "label": "Outdoors & nature",
+            "score": 82.4,
+            "weight": 3,
+            "inputs": {
+              "national_parks_within_300_mi": 4,
+              "nearest_national_park": "Saguaro National Park",
+              "nearest_park_miles": 23.0
+            },
+            "source": "National parks list (Wikipedia, citing NPS), distances from the principal city",
+            "formula": "average of percentile ranks among 52 metros: parks within 300 mi, and nearness of the closest park"
+          },
+          {
+            "dimension": "nightlife",
+            "label": "Nightlife & young professionals",
+            "score": 18.6,
+            "weight": 3,
+            "inputs": {
+              "share_age_22_34_pct": 17.8,
+              "metro_population": 1080149
+            },
+            "source": "Census ACS 2024 1-year (B01001) and Vintage 2024 population estimates",
+            "formula": "average of percentile ranks among 52 metros: share of residents 22\u201334, and population"
+          },
+          {
+            "dimension": "weather",
+            "label": "Weather",
+            "score": 5.9,
+            "weight": 3,
+            "inputs": {
+              "comfortable_days_per_year": 205.6,
+              "days_over_90F": 157.8,
+              "days_below_32F": 11.7,
+              "snow_inches": 0.1
+            },
+            "source": "NOAA NCEI U.S. Climate Normals 1991\u20132020",
+            "formula": "percentile rank among 52 metros of comfortable days (daily high between 50\u00b0F and 90\u00b0F)"
+          },
+          {
+            "dimension": "commute",
+            "label": "Commute",
+            "score": 76.5,
+            "weight": 3,
+            "inputs": {
+              "mean_commute_minutes": 24.8
+            },
+            "source": "Census ACS 2024 1-year (B08013 / B08303)",
+            "formula": "percentile rank among 52 metros, shorter mean commute scores higher"
+          },
+          {
+            "dimension": "family",
+            "label": "Close to family",
+            "score": 96.4,
+            "weight": 3,
+            "inputs": {
+              "home": "Phoenix, AZ",
+              "miles_from_home": 121
+            },
+            "source": "U.S. Census Gazetteer coordinates (great-circle distance)",
+            "formula": "100 within 50 miles of home, falling linearly to 0 at 2,000 miles"
+          }
+        ],
+        "fit_score": 56.0,
+        "highlights": [
+          "Best for you: close to family (96/100).",
+          "Weakest for you: weather (6/100).",
+          "About 121 miles from Phoenix, AZ."
+        ]
+      },
+      {
+        "offer_id": "C",
+        "computed": true,
+        "metro_name": "Raleigh, NC",
+        "dimensions": [
+          {
+            "dimension": "outdoors",
+            "label": "Outdoors & nature",
+            "score": 51.0,
+            "weight": 3,
+            "inputs": {
+              "national_parks_within_300_mi": 4,
+              "nearest_national_park": "Congaree National Park",
+              "nearest_park_miles": 187.0
+            },
+            "source": "National parks list (Wikipedia, citing NPS), distances from the principal city",
+            "formula": "average of percentile ranks among 52 metros: parks within 300 mi, and nearness of the closest park"
+          },
+          {
+            "dimension": "nightlife",
+            "label": "Nightlife & young professionals",
+            "score": 42.2,
+            "weight": 3,
+            "inputs": {
+              "share_age_22_34_pct": 18.4,
+              "metro_population": 1562009
+            },
+            "source": "Census ACS 2024 1-year (B01001) and Vintage 2024 population estimates",
+            "formula": "average of percentile ranks among 52 metros: share of residents 22\u201334, and population"
+          },
+          {
+            "dimension": "weather",
+            "label": "Weather",
+            "score": 74.5,
+            "weight": 3,
+            "inputs": {
+              "comfortable_days_per_year": 273.2,
+              "days_over_90F": 52.4,
+              "days_below_32F": 64.7,
+              "snow_inches": 5.2
+            },
+            "source": "NOAA NCEI U.S. Climate Normals 1991\u20132020",
+            "formula": "percentile rank among 52 metros of comfortable days (daily high between 50\u00b0F and 90\u00b0F)"
+          },
+          {
+            "dimension": "commute",
+            "label": "Commute",
+            "score": 49.0,
+            "weight": 3,
+            "inputs": {
+              "mean_commute_minutes": 27.4
+            },
+            "source": "Census ACS 2024 1-year (B08013 / B08303)",
+            "formula": "percentile rank among 52 metros, shorter mean commute scores higher"
+          },
+          {
+            "dimension": "family",
+            "label": "Close to family",
+            "score": 5.3,
+            "weight": 3,
+            "inputs": {
+              "home": "Phoenix, AZ",
+              "miles_from_home": 1897
+            },
+            "source": "U.S. Census Gazetteer coordinates (great-circle distance)",
+            "formula": "100 within 50 miles of home, falling linearly to 0 at 2,000 miles"
+          }
+        ],
+        "fit_score": 44.4,
+        "highlights": [
+          "Best for you: weather (74/100).",
+          "Weakest for you: close to family (5/100).",
+          "About 1,897 miles from Phoenix, AZ."
+        ]
+      },
+      {
+        "offer_id": "B",
+        "computed": true,
+        "metro_name": "Pittsburgh, PA",
+        "dimensions": [
+          {
+            "dimension": "outdoors",
+            "label": "Outdoors & nature",
+            "score": 60.8,
+            "weight": 3,
+            "inputs": {
+              "national_parks_within_300_mi": 3,
+              "nearest_national_park": "Cuyahoga Valley National Park",
+              "nearest_park_miles": 99.0
+            },
+            "source": "National parks list (Wikipedia, citing NPS), distances from the principal city",
+            "formula": "average of percentile ranks among 52 metros: parks within 300 mi, and nearness of the closest park"
+          },
+          {
+            "dimension": "nightlife",
+            "label": "Nightlife & young professionals",
+            "score": 23.5,
+            "weight": 3,
+            "inputs": {
+              "share_age_22_34_pct": 16.3,
+              "metro_population": 2429917
+            },
+            "source": "Census ACS 2024 1-year (B01001) and Vintage 2024 population estimates",
+            "formula": "average of percentile ranks among 52 metros: share of residents 22\u201334, and population"
+          },
+          {
+            "dimension": "weather",
+            "label": "Weather",
+            "score": 49.0,
+            "weight": 3,
+            "inputs": {
+              "comfortable_days_per_year": 246.4,
+              "days_over_90F": 10.1,
+              "days_below_32F": 113.6,
+              "snow_inches": 44.1
+            },
+            "source": "NOAA NCEI U.S. Climate Normals 1991\u20132020",
+            "formula": "percentile rank among 52 metros of comfortable days (daily high between 50\u00b0F and 90\u00b0F)"
+          },
+          {
+            "dimension": "commute",
+            "label": "Commute",
+            "score": 56.9,
+            "weight": 3,
+            "inputs": {
+              "mean_commute_minutes": 26.3
+            },
+            "source": "Census ACS 2024 1-year (B08013 / B08303)",
+            "formula": "percentile rank among 52 metros, shorter mean commute scores higher"
+          },
+          {
+            "dimension": "family",
+            "label": "Close to family",
+            "score": 9.1,
+            "weight": 3,
+            "inputs": {
+              "home": "Phoenix, AZ",
+              "miles_from_home": 1823
+            },
+            "source": "U.S. Census Gazetteer coordinates (great-circle distance)",
+            "formula": "100 within 50 miles of home, falling linearly to 0 at 2,000 miles"
+          }
+        ],
+        "fit_score": 39.9,
+        "highlights": [
+          "Best for you: outdoors & nature (61/100).",
+          "Weakest for you: close to family (9/100).",
+          "About 1,823 miles from Phoenix, AZ."
+        ]
+      }
+    ]
+  },
+  "user_profile": {
+    "weights": {
+      "money_left_over": 40.0,
+      "total_comp": 20.0,
+      "lifestyle": 25.0,
+      "market_position": 10.0,
+      "culture": 5.0
+    }
+  },
+  "degraded_agents": []
+}

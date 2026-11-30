@@ -1,0 +1,29 @@
+{
+  "parsed_offers": {
+    "A": {
+      "location": {
+        "cbsa": "46060",
+        "metro_name": "Tucson, AZ"
+      }
+    },
+    "C": {
+      "location": {
+        "cbsa": "39580",
+        "metro_name": "Raleigh, NC"
+      }
+    },
+    "B": {
+      "location": {
+        "cbsa": "38300",
+        "metro_name": "Pittsburgh, PA"
+      }
+    }
+  },
+  "user_profile": {
+    "housing": "alone",
+    "roommates": 1,
+    "rent_adjust_pct": 0.0,
+    "student_loan_monthly": 300.0,
+    "extras_monthly": 0.0
+  }
+}

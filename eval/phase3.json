@@ -1,0 +1,246 @@
+{
+  "samples": {
+    "consulting-phx-den": {
+      "winner": "B",
+      "is_tie": false,
+      "headline": "Offer B (Halcyon Advisory Group, Denver, CO) comes out ahead and leaves you $51 more per month after taxes, rent and living costs.",
+      "monthly_advantage": 50.65,
+      "flips": [
+        "rent"
+      ],
+      "degraded": false,
+      "offers": {
+        "B": {
+          "rank": 1,
+          "total_score": 81.2,
+          "take_home_monthly": 4709.69,
+          "rent_monthly": 1661.34,
+          "living_costs_monthly": 1649.7,
+          "left_over_monthly": 1048.65,
+          "comp_3yr": 275610.12,
+          "market_percentile": 24.5,
+          "lifestyle_score": 60.9,
+          "culture_rating": 3.81
+        },
+        "A": {
+          "rank": 2,
+          "total_score": 77.9,
+          "take_home_monthly": 4468.84,
+          "rent_monthly": 1478.27,
+          "living_costs_monthly": 1642.57,
+          "left_over_monthly": 998.0,
+          "comp_3yr": 263201.07,
+          "market_percentile": 23.2,
+          "lifestyle_score": 56.8,
+          "culture_rating": 4.44
+        }
+      }
+    },
+    "tech-aus-sf": {
+      "winner": "A",
+      "is_tie": false,
+      "headline": "Offer A (Bluegate Software, Austin, TX) leaves you $433 more per month after taxes, rent and living costs, even though Offer B pays $27,000 more in base salary.",
+      "monthly_advantage": 433.49,
+      "flips": [
+        "rent"
+      ],
+      "degraded": false,
+      "offers": {
+        "A": {
+          "rank": 1,
+          "total_score": 71.8,
+          "take_home_monthly": 5303.04,
+          "rent_monthly": 825.45,
+          "living_costs_monthly": 1505.38,
+          "left_over_monthly": 2672.21,
+          "comp_3yr": 302999.15,
+          "market_percentile": 23.9,
+          "lifestyle_score": 45.7,
+          "culture_rating": 3.62
+        },
+        "B": {
+          "rank": 2,
+          "total_score": 61.1,
+          "take_home_monthly": 6328.32,
+          "rent_monthly": 1888.96,
+          "living_costs_monthly": 1900.64,
+          "left_over_monthly": 2238.72,
+          "comp_3yr": 412528.03,
+          "market_percentile": 16.2,
+          "lifestyle_score": 52.1,
+          "culture_rating": 4.0
+        }
+      }
+    },
+    "finance-nyc-clt": {
+      "winner": "B",
+      "is_tie": false,
+      "headline": "Offer B (Piedmont Ridge Bank, Charlotte, NC) leaves you $1,831 more per month after taxes, rent and living costs, even though Offer A pays $8,000 more in base salary.",
+      "monthly_advantage": 1830.61,
+      "flips": [],
+      "degraded": false,
+      "offers": {
+        "B": {
+          "rank": 1,
+          "total_score": 82.2,
+          "take_home_monthly": 5187.75,
+          "rent_monthly": 1558.94,
+          "living_costs_monthly": 1580.57,
+          "left_over_monthly": 1648.24,
+          "comp_3yr": 332811.79,
+          "market_percentile": 28.8,
+          "lifestyle_score": 68.7,
+          "culture_rating": 3.79
+        },
+        "A": {
+          "rank": 2,
+          "total_score": 36.8,
+          "take_home_monthly": 5257.12,
+          "rent_monthly": 3183.79,
+          "living_costs_monthly": 1855.7,
+          "left_over_monthly": -182.37,
+          "comp_3yr": 356489.89,
+          "market_percentile": 19.9,
+          "lifestyle_score": 45.4,
+          "culture_rating": 3.73
+        }
+      }
+    },
+    "accounting-chi-dal": {
+      "winner": "B",
+      "is_tie": false,
+      "headline": "Offer B (Trinity Ledger Partners, Dallas, TX) leaves you $268 more per month after taxes, rent and living costs, even though Offer A pays $3,500 more in base salary.",
+      "monthly_advantage": 268.03,
+      "flips": [],
+      "degraded": false,
+      "offers": {
+        "B": {
+          "rank": 1,
+          "total_score": 76.7,
+          "take_home_monthly": 4245.38,
+          "rent_monthly": 848.72,
+          "living_costs_monthly": 1603.9,
+          "left_over_monthly": 1542.76,
+          "comp_3yr": 228343.89,
+          "market_percentile": 19.8,
+          "lifestyle_score": 45.8,
+          "culture_rating": 3.6
+        },
+        "A": {
+          "rank": 2,
+          "total_score": 68.1,
+          "take_home_monthly": 4210.91,
+          "rent_monthly": 1073.27,
+          "living_costs_monthly": 1612.91,
+          "left_over_monthly": 1274.73,
+          "comp_3yr": 225853.89,
+          "market_percentile": 22.3,
+          "lifestyle_score": 52.8,
+          "culture_rating": 3.87
+        }
+      }
+    },
+    "marketing-sea-bna": {
+      "winner": "A",
+      "is_tie": false,
+      "headline": "Offer A (Cascade Brightline, Seattle, WA) comes out ahead and leaves you $30 more per month after taxes, rent and living costs.",
+      "monthly_advantage": 30.0,
+      "flips": [
+        "rent"
+      ],
+      "degraded": false,
+      "offers": {
+        "A": {
+          "rank": 1,
+          "total_score": 81.3,
+          "take_home_monthly": 4339.21,
+          "rent_monthly": 1968.75,
+          "living_costs_monthly": 1734.87,
+          "left_over_monthly": 435.59,
+          "comp_3yr": 216486.64,
+          "market_percentile": 1.0,
+          "lifestyle_score": 71.5,
+          "culture_rating": 3.63
+        },
+        "B": {
+          "rank": 2,
+          "total_score": 74.3,
+          "take_home_monthly": 3713.63,
+          "rent_monthly": 1591.9,
+          "living_costs_monthly": 1516.14,
+          "left_over_monthly": 405.59,
+          "comp_3yr": 198113.98,
+          "market_percentile": 24.6,
+          "lifestyle_score": 43.8,
+          "culture_rating": 4.0
+        }
+      }
+    },
+    "data-3way": {
+      "winner": "C",
+      "is_tie": false,
+      "headline": "Offer C (Oak City Insights, Raleigh, NC) comes out ahead and leaves you $96 more per month after taxes, rent and living costs.",
+      "monthly_advantage": 95.55,
+      "flips": [],
+      "degraded": false,
+      "offers": {
+        "C": {
+          "rank": 1,
+          "total_score": 75.0,
+          "take_home_monthly": 4292.73,
+          "rent_monthly": 1457.17,
+          "living_costs_monthly": 1584.93,
+          "left_over_monthly": 950.63,
+          "comp_3yr": 246494.74,
+          "market_percentile": 7.5,
+          "lifestyle_score": 44.4,
+          "culture_rating": 3.52
+        },
+        "B": {
+          "rank": 2,
+          "total_score": 70.1,
+          "take_home_monthly": 3998.2,
+          "rent_monthly": 1214.35,
+          "living_costs_monthly": 1628.77,
+          "left_over_monthly": 855.08,
+          "comp_3yr": 230995.7,
+          "market_percentile": 19.1,
+          "lifestyle_score": 39.9,
+          "culture_rating": 3.63
+        },
+        "A": {
+          "rank": 3,
+          "total_score": 63.5,
+          "take_home_monthly": 3862.84,
+          "rent_monthly": 1297.83,
+          "living_costs_monthly": 1583.65,
+          "left_over_monthly": 681.36,
+          "comp_3yr": 199301.23,
+          "market_percentile": 8.2,
+          "lifestyle_score": 56.0,
+          "culture_rating": 3.62
+        }
+      }
+    }
+  },
+  "parser": {
+    "correct": 195,
+    "total": 195,
+    "accuracy": 1.0
+  },
+  "tax": {
+    "correct": 13,
+    "total": 13,
+    "accuracy": 1.0
+  },
+  "timing_ms": {
+    "all_6_samples_cold": 1940,
+    "all_6_samples_warm_median": 1178,
+    "warm_runs": [
+      1347,
+      1178,
+      1163
+    ]
+  },
+  "created": "2026-11-30 14:37:28"
+}

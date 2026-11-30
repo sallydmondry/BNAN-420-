@@ -1,0 +1,83 @@
+{
+  "parsed_offers": {
+    "A": {
+      "fields": {
+        "company": {
+          "value": "Saguaro Data Works",
+          "status": "stated",
+          "evidence": "Saguaro Data Works - Offer Letter",
+          "note": null
+        },
+        "job_title": {
+          "value": "Junior Data Analyst",
+          "status": "stated",
+          "evidence": "\u2026o join Saguaro Data Works as a Junior Data Analyst in our Tucson, Arizona office! Here's a\u2026",
+          "note": null
+        },
+        "base_salary": {
+          "value": 62000.0,
+          "status": "stated",
+          "evidence": "Salary: $62,000 annually",
+          "note": null
+        }
+      },
+      "location": {
+        "cbsa": "46060",
+        "metro_name": "Tucson, AZ"
+      }
+    },
+    "C": {
+      "fields": {
+        "company": {
+          "value": "Oak City Insights",
+          "status": "stated",
+          "evidence": "Oak City Insights // Offer",
+          "note": null
+        },
+        "job_title": {
+          "value": "Analytics Associate",
+          "status": "stated",
+          "evidence": "\u2026y Insights // Offer Riley - Pleased to offer you the Analytics Associate role on our clien\u2026",
+          "note": null
+        },
+        "base_salary": {
+          "value": 70000.0,
+          "status": "stated",
+          "evidence": "Base salary: $70,000/yr",
+          "note": null
+        }
+      },
+      "location": {
+        "cbsa": "39580",
+        "metro_name": "Raleigh, NC"
+      }
+    },
+    "B": {
+      "fields": {
+        "company": {
+          "value": "Allegheny Analytics",
+          "status": "stated",
+          "evidence": "ALLEGHENY ANALYTICS",
+          "note": null
+        },
+        "job_title": {
+          "value": "Data Analyst I",
+          "status": "stated",
+          "evidence": "\u2026eased to offer you the position of Data Analyst I in our Pittsburgh, Pennsylvania office,\u2026",
+          "note": null
+        },
+        "base_salary": {
+          "value": 68000.0,
+          "status": "stated",
+          "evidence": "Annual base salary: $68,000",
+          "note": null
+        }
+      },
+      "location": {
+        "cbsa": "38300",
+        "metro_name": "Pittsburgh, PA"
+      }
+    }
+  },
+  "pasted_reviews": {}
+}
