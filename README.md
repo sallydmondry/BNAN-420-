@@ -3,9 +3,10 @@
 **The bigger salary isn't always the better offer.**
 
 TrueOffer is a web-based, multi-agent AI product that helps college seniors and new grads compare 2–3 job offers in
-different cities. Upload the offer letters (PDF, phone photo, Word or pasted text). Six specialized agents then work
-out what each offer is *really* worth after taxes, rent, cost of living, benefits and the lifestyle you want. Every
-number shows its formula and its public data source.
+different cities. Upload the offer letters (PDF, phone photo, Word or pasted text). Seven specialized agents, each
+with one job, its own data and a contract the code enforces, work out how much money each offer really leaves you
+every month after taxes, rent and living costs, and how it fits the life you want. Every number shows its formula
+and its public data source.
 
 > **BNAN 420 · Project B: Build an Agentic AI Product** · Vibe coded with Claude Code · Runs with no API key and no
 > paid services · Estimates for comparison, not tax, legal or financial advice.
@@ -14,7 +15,7 @@ number shows its formula and its public data source.
 |---|---|
 | 1. Working product | Live link: see [Deploying](#deploying) · or run locally with one double-click: [Run it locally](#run-it-locally) |
 | 2. Architecture document (one page) | [docs/TrueOffer_Architecture.pdf](docs/TrueOffer_Architecture.pdf) (source: [architecture.html](architecture.html)) |
-| 3. Demo video (2–3 min) | Script: [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md) |
+| 3. Demo video (2–3 min) | Script: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
 | 4. Source code + README | This repository |
 
 | Home | Results | On a phone |
@@ -28,6 +29,7 @@ number shows its formula and its public data source.
 - [The problem](#the-problem)
 - [Features](#features)
 - [Multi-agent design](#multi-agent-design)
+- [Why these are separate agents](#why-these-are-separate-agents)
 - [Architecture](#architecture)
 - [How each agent works](#how-each-agent-works)
 - [Data sources](#data-sources)
@@ -62,8 +64,8 @@ you **$182 short** each month.
 - **Upload anything:** PDF offer letters, scanned images or phone photos (read with offline OCR), Word files, pasted
   emails, or a manual form. Compare 2 or 3 offers at once. If a letter is unclear, type a correction (city, title,
   salary…) under "Add or correct details" and it is used instead.
-- **Six specialized agents and an orchestrator:** typed inputs and outputs, four agents running in parallel, and live
-  progress streamed to the browser.
+- **Seven specialized agents and an orchestrator:** one job, one data source and one owned output each; four agents
+  run in parallel; live progress is streamed to the browser.
 - **Real public data:** IRS 2026 tax rules, Tax Foundation state brackets, Zillow and Census rents, BLS spending and
   wages, BEA price levels and NOAA climate normals.
 - **Money left over each month:** take-home pay minus rent, living costs, student loans and other fixed costs.
@@ -84,83 +86,112 @@ you **$182 short** each month.
 TrueOffer follows the course framework: each agent has one focused job, and the output of one is the input of the
 next.
 
-**The workflow, using the five brainstorm questions:**
-
 | Question | TrueOffer |
 |---|---|
 | 1. Starting raw material? | 2–3 job offer letters (PDF, photo, Word, text) plus the student's profile and priorities |
-| 2. What happens before a human sees it? | Extract the fields, compute taxes, price the city, benchmark the pay, score lifestyle fit |
-| 3. Where does it end up? | A comparison dashboard: winner, monthly money left over, scorecard, what-ifs, negotiation email |
-| 4. Distinct steps? | Six agents (below) |
-| 5. Where does a human stay in the loop? | The student reviews every extracted field (with evidence), fills in what's "not stated," adjusts assumptions with what-if sliders, and edits and sends the negotiation email themselves. Nothing is sent automatically. |
+| 2. What happens before a human sees it? | Extract the terms, calculate take-home pay, price the city, benchmark the pay, score lifestyle fit |
+| 3. Where does it end up? | A results page: the winner, money left over each month, a scorecard, what-ifs, a negotiation email |
+| 4. Distinct steps? | Seven agents in four stages (below) |
+| 5. Where does a human stay in the loop? | The student reviews every extracted term (with its quote), fills in what's "not stated," changes assumptions with the what-if sliders, and edits and sends the email themselves. Nothing is sent automatically. |
 
-**Each agent: input → job → output**
+| # | Stage | Agent | Mission (one sentence) | Exclusive data | Owns (writes) |
+|---|---|---|---|---|---|
+| 1 | 1 | **Offer Parser** | Extracts structured offer terms from each offer document. | Offer letters, offline OCR, metro registry + place→metro crosswalk | `parsed_offers` |
+| 2 | 2 | **Paycheck Agent** | Calculates take-home pay after federal, FICA, state, and local taxes and pre-tax 401(k). | IRS, Tax Foundation, city tax tables, KFF premium | `paychecks` |
+| 3 | 2 | **Cost of Living Agent** | Prices a realistic monthly budget for each city given the user's housing choice. | Zillow ZORI, Census ACS rents, BLS CE, BEA RPP | `city_budgets` |
+| 4 | 2 | **Market Agent** | Benchmarks each salary against BLS wage data and summarizes company review signals. | BLS OEWS, SIMULATED reviews | `market_benchmarks` |
+| 5 | 2 | **Lifestyle Agent** | Scores each city against the user's lifestyle priorities. | NOAA normals, Census ACS age/commute, NPS parks, place coordinates | `lifestyle_scores` |
+| 6 | 3 | **Decision Strategist** | Combines every agent's output into a weighted scorecard, a recommendation, and a sensitivity analysis. | Scoring weights and formula only | `decision` |
+| 7 | 4 | **Negotiation Coach** | Writes the negotiation email and recruiter questions for the user's chosen offer. | Negotiation playbook only | `negotiation` |
 
-| # | Agent | Input | Job | Output (hand-off) |
-|---|---|---|---|---|
-| 1 | **Offer Parser** | One offer letter (file, text or form) | Read it (PDF text or OCR), extract 20 fields with evidence quotes, match the office to a metro | `OfferParserOutput`: structured fields + location |
-| 2 | **Tax & Take-Home** | Salary, state, city, 401(k) %, health premium | 2026 federal, Social Security, Medicare, state and city income tax | `TaxOutput`: take-home pay + every tax line with formula and source |
-| 3 | **Cost of Living & Housing** | Metro, housing choice, roommates | Market rent + everyday living costs scaled by local prices | `CostOfLivingOutput`: monthly city budget |
-| 4 | **Market & Company** | Job title, metro, salary, company | Map the title to a BLS occupation, find the salary's local percentile, summarize culture | `MarketOutput`: percentile, leverage points, culture |
-| 5 | **Lifestyle Fit** | Metro, the user's 0–5 priorities, home city | Score outdoors, nightlife, weather, commute, family distance and cost of fun | `LifestyleOutput`: fit score + dimension scores |
-| 6 | **Decision Strategist** | Everything above + the profile | Money left over, weighted scorecard, tie detection, sensitivity, email, questions | `DecisionOutput`: the final report |
+Each agent's full contract (what it reads, writes, loads, uses the LLM for, and must NOT do) is generated from the
+code into **[docs/AGENT_CONTRACTS.md](docs/AGENT_CONTRACTS.md)**. The agents × data and agents × state grid is
+**[docs/distinctness_matrix.md](docs/distinctness_matrix.md)** (0 shared cells).
 
 ## Architecture
 
 ```
-Browser (React) ── POST /api/compare ──► FastAPI ──► Orchestrator
+Browser (React) ── POST /api/compare ──► FastAPI ──► Orchestrator (schedules, builds views, merges; no business logic)
      ▲                                                  │
      └──── Server-Sent Events: progress + result ◄──────┤
                                                         ▼
- Stage 1 (parallel, one per offer):  [1] Offer Parser
- Stage 2 (parallel, asyncio.gather): [2] Tax & Take-Home   [3] Cost of Living & Housing
-                                     [4] Market & Company  [5] Lifestyle Fit
- Stage 3:                            [6] Decision Strategist
+ Stage 1 · Read each offer      [1] Offer Parser (one per offer, in parallel)          → parsed_offers
+ Stage 2 · Analyze in parallel  [2] Paycheck  [3] Cost of Living  [4] Market  [5] Lifestyle
+                                → paychecks · city_budgets · market_benchmarks · lifestyle_scores
+ Stage 3 · Decide               [6] Decision Strategist                                → decision
+ Stage 4 · Negotiate            [7] Negotiation Coach                                  → negotiation
 ```
 
-The one-page architecture document, with each agent, the data passed at each hand-off and how the orchestrator
-coordinates, is **[docs/TrueOffer_Architecture.pdf](docs/TrueOffer_Architecture.pdf)**. Deeper technical notes are in
-**[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+The one-page architecture document is **[architecture.html](architecture.html)** (PDF export:
+[docs/TrueOffer_Architecture.pdf](docs/TrueOffer_Architecture.pdf)). Deeper notes: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
-- `backend/services/orchestrator.py` runs the three stages and passes a typed `PipelineState`
-  (`backend/core/models.py`) between them.
-- **Every agent has a timeout.** If one fails, the run still finishes with a clearly flagged partial result.
-- **Each agent** lives in `backend/agents/<agent>.py`, exposes `async def run(inp) -> output`, has its own prompt in
-  `backend/prompts/`, and reports `engine`, `confidence`, a step `log`, `warnings` and `elapsed_ms`.
-- **All money math is deterministic Python** (`backend/core/finance.py`, `backend/core/scoring.py`). The what-if
-  endpoint `/api/recalculate` reuses the same code, so the sliders always agree with the report.
-- **Generated text is checked** by `backend/core/guards.py`, which rejects any dollar figure the engine didn't compute.
+**How distinctness is enforced (not just documented):**
+
+- **Contracts in code.** Each `backend/agents/<agent>/agent.py` declares a `CONTRACT` (mission, reads, writes, data
+  sources, data loaders, LLM use, must-not list). Every agent subclasses `BaseAgent` (`backend/core/agent_base.py`).
+- **Read-only views.** The orchestrator builds each agent's input from its contract's `reads` list only, as a frozen
+  pydantic model of deep copies. The Paycheck Agent never sees the company name; only the Offer Parser sees raw text.
+- **Single-writer state.** Every `PipelineState` field has exactly one owner. The merge step raises if an agent
+  returns a field it doesn't own or writes one twice.
+- **Exclusive data.** Each loader in `backend/data/loaders/` is imported by exactly one agent's `tools.py`, and each
+  processed table records its one owner in `manifest.json`.
+- **Architecture tests** (`backend/tests/test_architecture.py`) check all of this by parsing imports with `ast`, and
+  fail the build on any overlap. Each agent also runs alone from a saved input view:
+  `python -m backend.agents.paycheck --fixture fixtures/paycheck_sample.json`.
+- **Visible handoffs.** Every handoff (which fields flowed from which owner to which agent) is logged by field name
+  only and shown in the "Under the hood" view.
+- **Deterministic money math.** What-ifs (`/api/recalculate`) re-run the Paycheck, Cost of Living and Decision
+  Strategist agents with no LLM. Generated text is rejected if it adds any dollar figure (`backend/core/guards.py`).
 
 ## How each agent works
 
-**1. Offer Parser.** It identifies the file type from its bytes, then reads it with pdfplumber, offline OCR
-(RapidOCR, for scans and photos), python-docx, or as plain text. A local rules engine splits the letter into
-sentences, bullets and "Label: value" lines. It classifies each dollar amount by the nearest compensation keyword
-(base, signing, relocation, HSA, equity, bonus; reimbursements are ignored). It also reads 401(k) formulas (tiered,
-dollar-for-dollar, safe harbor), bonus targets, PTO, start date and work arrangement. Anything the letter doesn't say
-is marked **"not stated in offer"** and never guessed. The office city is matched to one of the 52 largest U.S. metros.
+**1. Offer Parser.** Reads each document (pdfplumber, offline RapidOCR for scans and photos, python-docx, or plain
+text), extracts 20 terms with a quote for each, and marks anything missing **"not stated in offer"**. It annualizes
+hourly pay and matches the office (or your remote home base) to one of 52 metros. *Must NOT* calculate taxes, judge
+the salary, or compare offers.
 
-**2. Tax & Take-Home.** It applies 2026 federal brackets and the standard deduction (IRS Rev. Proc. 2025-32), Social
-Security up to the $184,500 wage base, Medicare, Tax Foundation 2026 state brackets with state-specific rules, and
-city income taxes (NYC, Pittsburgh, Denver and others). The 401(k) contribution and health premium come out pre-tax.
+**2. Paycheck Agent.** Applies 2026 federal brackets and the standard deduction, Social Security and Medicare, Tax
+Foundation 2026 state brackets with state rules, and city income taxes (NYC, Pittsburgh, Denver and others), after
+pre-tax 401(k) and health premiums. It also values the whole package over 1 and 3 years, and re-prices take-home at
+0% and 15% 401(k) and 0% and 150% bonus so the Strategist can stress-test without a tax table. *Must NOT* look up
+rent, judge market fairness, or rank offers.
 
-**3. Cost of Living & Housing.** Rent is Zillow's latest typical rent, scaled to the right apartment size using
-Census ACS rents by bedroom count. Living alone means a 1-bedroom; with roommates you pay your share of a bigger
-unit. Living costs are BLS Consumer Expenditure Survey spending, adjusted by BEA Regional Price Parities for that
-metro.
+**3. Cost of Living Agent.** Rent is Zillow's latest typical rent scaled to the right unit size with Census ACS rents
+by bedroom count (your share if you have roommates). Everyday costs are BLS Consumer Expenditure spending scaled by BEA
+price parities. It adds your loans and fixed costs as lines, and also prices the other housing choice. *Must NOT*
+calculate taxes or compute money left over.
 
-**4. Market & Company.** It maps the job title to a BLS occupation code and interpolates the salary's percentile
-from BLS OEWS May 2025 wages for that metro (10th–90th percentile). It then writes negotiation leverage points.
-Culture comes from SIMULATED reviews of the fictional sample companies, or from reviews the user pastes in.
+**4. Market Agent.** Maps the job title to a BLS occupation and interpolates the salary's percentile in BLS OEWS
+May 2025 wages for the metro. Culture comes from SIMULATED reviews of the fictional sample companies, or from reviews
+you paste. *Must NOT* calculate taxes, look up rent, recommend an offer, or give negotiation advice.
 
-**5. Lifestyle Fit.** It ranks each city among the 52 metros on national parks nearby, share of young adults,
-comfortable-weather days, commute time and price of services. It also scores distance to the user's home city. The
-overall fit is weighted by the user's 0–5 priorities.
+**5. Lifestyle Agent.** Ranks each city among the 52 metros on national parks nearby, share of young adults,
+comfortable-weather days and commute time, plus distance to your home city, weighted by your 0–5 priorities.
+*Must NOT* touch any money numbers.
 
-**6. Decision Strategist.** It scores five components 0–100 and weights them by the user's choices. A gap under 2
-points counts as a tie. It then re-runs the scorecard under alternative assumptions (housing, rent, bonus, 401(k),
-loans, weights) to report what would flip the decision. Finally it drafts the negotiation email and the recruiter
-questions from the computed facts.
+**6. Decision Strategist.** Computes money left over (take-home − budget), scores five components 0–100, weights
+them by your priorities, calls a tie under 2 points, and reports which alternatives (housing, rent, bonus, 401(k),
+weights) would flip the winner. *Must NOT* load any dataset or recompute a tax, rent, wage or lifestyle number.
+
+**7. Negotiation Coach.** Takes the Strategist's choice as given and drafts a polite email citing only the Market
+Agent's wage percentile and competing base salaries, plus talking points and questions for every recruiter based on
+what each letter left out. *Must NOT* change the recommendation or invent market data.
+
+## Why these are separate agents
+
+Each agent owns a different kind of knowledge and a different decision. Merging any two would mean one component
+loading two unrelated datasets or answering two unrelated questions:
+
+- **Reading** a letter (Parser) is a language task over untrusted text; **pricing** a paycheck (Paycheck) is tax law.
+- **Taxes** follow where you work; **rent and prices** follow where you live and how. Different data, different owners.
+- **The market** answers "is this pay fair for this job here?"; **lifestyle** answers "will I like living here?" Neither
+  touches the other's data.
+- **Deciding** (Strategist) only combines finished outputs with your weights; it has no data of its own, so it can't
+  quietly recompute someone else's number.
+- **Persuading** (Coach) is a different job from **ranking**: it takes the decision as fixed and writes for a recruiter.
+
+The architecture tests prove the boundaries hold: no agent imports another, and no data source or state field has
+two owners.
 
 ## Data sources
 
@@ -186,29 +217,33 @@ All public data is downloaded **once** by `backend/data/download_data.py` and co
 ## Evaluation vs. ground truth
 
 ```bash
-.venv/bin/python -m pytest backend/tests -q            # 102 tests
-.venv/bin/python -m backend.tests.run_pipeline_eval     # full pipeline on all 6 sample comparisons
+./scripts/check.sh                                       # lint, types, 212 tests, matrix, docs, contrast, eval, build
+.venv/bin/python -m scripts.eval_snapshot --compare eval/baseline.json   # vs. the pre-refactor baseline
 ```
 
 | Check | Result |
 |---|---|
-| Field extraction on 13 sample letters (5 PDF, 1 scanned image, 7 text) | **195 / 195 fields correct** |
+| Field extraction on 13 sample letters (5 PDF, 1 scanned photo, 7 text) | **195 / 195 fields correct** (with no company list) |
 | Take-home pay vs. an independent hand-typed tax worksheet (`backend/tests/ground_truth_worksheet.py`) | **Exact to the cent on all 13 offers**, including NYC and Pittsburgh city taxes |
-| Letter styles not in the samples (hourly, monthly, remote, "no bonus", reimbursements) | Pass |
-| 22 real-world ways letters state the job title and city ("Job Title:", "work location will be…", "join our team as…", all-caps, casual emails), each as text **and** as a PDF | **44 / 44** |
-| Unreadable file, non-offer document, or a forced agent failure | Clearly flagged partial result, no crash |
+| 22 real-world ways letters state the job title and city, each as text **and** as a PDF | **44 / 44** |
+| The 10 QA edge cases (messy photo, no salary, unsupported city, remote, no-tax state vs. city tax, identical offers, non-offer, empty submission, 3 offers, hourly) | **All pass** (`backend/tests/test_edge_cases.py`) |
+| Architecture: distinct agents, exclusive data, single owners, read-only views, handoffs | **86 checks pass**, 0 shared cells |
 | Privacy: letter text not echoed back; no salaries, names or letter text in logs | Pass |
+
+Before/after the 7-agent refactor: parser 195/195 → 195/195, tax 13/13 → 13/13, the same winner in all six samples.
+The one approved change (removing Lifestyle's "cost of fun", which double-counted dining costs) turned the Seattle vs.
+Nashville tie into a clear win for the same offer. See [eval/CHANGES.md](eval/CHANGES.md).
 
 **Sample results** (local engine; money left over each month):
 
 | Sample | Winner | Why |
 |---|---|---|
-| Finance: New York vs. Charlotte | Charlotte | NYC pays $8,000 more but leaves you $182 short each month |
+| Finance: New York vs. Charlotte | Charlotte | NYC pays $8,000 more but leaves you $182 short each month; Charlotte leaves $1,648 |
 | Tech: Austin vs. San Francisco | Austin | SF pays $27,000 more; Austin leaves $433/mo more (no state income tax, cheaper rent) |
 | Accounting: Chicago vs. Dallas | Dallas | Chicago pays $3,500 more; Dallas leaves $268/mo more |
 | Consulting: Phoenix vs. Denver | Denver | Higher salary *and* $51/mo more left over |
-| Marketing: Seattle vs. Nashville | Tie | Within 2 points, so your priorities decide |
-| Data analyst: Tucson vs. Pittsburgh vs. Raleigh | Raleigh | Three tax systems, including Pittsburgh's city tax |
+| Marketing: Seattle vs. Nashville | Seattle | Only $30/mo more left over, but a much better lifestyle fit; rents 50% higher everywhere would flip it |
+| Data analyst: Tucson vs. Pittsburgh vs. Raleigh | Raleigh | Three tax systems, including Pittsburgh's city tax; $96/mo more |
 
 ## Privacy and responsible AI
 
@@ -272,10 +307,11 @@ Any other Docker host works too (Hugging Face Spaces, Fly.io, Railway, Azure). T
 ## Tech stack
 
 - **Backend:** Python 3.12, FastAPI, pydantic v2, pandas/pyarrow, pdfplumber, pypdfium2, RapidOCR (ONNX), python-docx
-- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Recharts, Framer Motion, lucide-react
+- **Frontend:** React 18, TypeScript (strict), Vite, Tailwind CSS, Recharts, lucide-react, Inter
 - **Streaming:** Server-Sent Events
-- **Testing:** pytest, FastAPI TestClient, ground-truth evaluation script
-- **Built with:** vibe coded with Claude Code. We designed the product, the six agents and their hand-offs, and
+- **Quality:** pytest (unit, architecture, edge cases), ground-truth eval, ruff, mypy, ESLint, Prettier,
+  `scripts/check.sh`
+- **Built with:** vibe coded with Claude Code. We designed the product, the seven agents and their hand-offs, and
   reviewed and tested every iteration; Claude Code wrote the code.
 
 ## Limitations
@@ -298,18 +334,25 @@ Any other Docker host works too (Hugging Face Spaces, Fly.io, Railway, Azure). T
 
 ```
 backend/
-  agents/          offer_parser · tax_agent · cost_of_living_agent · market_agent · lifestyle_agent · decision_agent
-  core/            models.py (all shared types) · finance.py · scoring.py · guards.py · llm.py · config.py · logging.py
-  services/        orchestrator.py · run_store.py · text_extract.py (PDF/OCR/DOCX) · rules_extractor.py
-  api/routes.py    compare · SSE events · result · recalculate · samples · metros · sources · health
-  prompts/         one system prompt per agent
-  data/            download_data.py · lookups.py · processed/ (committed) · samples/ · simulated/ · SOURCES.md
-  tests/           pytest suite · run_pipeline_eval.py · ground_truth_worksheet.py
-  main.py          FastAPI app; serves the built frontend
-frontend/          React + Vite + TypeScript + Tailwind (brand tokens in tailwind.config.ts)
-docs/              TrueOffer_Architecture.pdf · ARCHITECTURE.md · DEMO_GUIDE.md · screenshots/
-architecture.html  source of the one-page architecture document
-Dockerfile · render.yaml · run.sh · Start TrueOffer.command
+  agents/<agent>/    agent.py (CONTRACT + BaseAgent subclass) · models.py (read-only view) · tools.py (exclusive
+                     data access) · prompt.md (mission / receives / returns / must NOT) · __main__.py · tests/
+                     offer_parser · paycheck · cost_of_living · market · lifestyle · decision_strategist · negotiation_coach
+  core/              models.py (handoff types) · agent_base.py · contracts.py · llm.py · guards.py · money.py ·
+                     geo_text.py · errors.py · logging.py · config.py   (no business logic)
+  orchestrator/      pipeline.py (4 stages) · views.py · merge.py · registry.py · state.py · run_store.py
+  data/loaders/      one module per agent: offer_geography · tax_tables · housing_prices · wages · reviews · lifestyle
+  data/              download_data.py · build_agent_tables.py · catalog.py · processed/ · samples/ · simulated/
+  api/               routes.py · exports.py (email DOCX/PDF)
+  tests/             test_architecture.py · test_edge_cases.py · test_api.py · run_pipeline_eval.py · worksheet
+frontend/src/
+  components/ui/     primitives only (Button, Card, Chip, Tabs, Slider, Term tooltip, Toast, …)
+  features/          input · pipeline · results · under-the-hood
+  lib/               api · types · tokens (the only place colors live) · glossary · format · useAgents
+scripts/             check.sh · eval_snapshot · distinctness_report · gen_agent_contracts · make_fixtures · contrast_check
+fixtures/            each agent's saved input view (run any agent alone)
+docs/                AGENT_CONTRACTS.md · distinctness_matrix.md · ARCHITECTURE.md · DEMO_SCRIPT.md · audits
+eval/                baseline.json (pre-refactor) · approved.json · CHANGES.md
+architecture.html · Dockerfile · render.yaml · run.sh · Start TrueOffer.command
 ```
 
 ## Project history
@@ -318,14 +361,15 @@ Dockerfile · render.yaml · run.sh · Start TrueOffer.command
 |---|---|
 | 0. Scaffold & models | Repo layout; every agent's typed input/output contract in `core/models.py` |
 | 1. Data layer | Downloaded and processed 12 public datasets for 52 metros; built 6 sample comparisons (13 fictional letters) with an independent tax worksheet as ground truth; generated SIMULATED reviews |
-| 2. Agents | The six agents, the deterministic finance/scoring engine, the local rules extractor and offline OCR |
+| 2. Agents | The original six agents, the deterministic finance/scoring engine, the local rules extractor and offline OCR |
 | 3. Orchestrator & API | Three-stage pipeline with timeouts and degraded mode, in-memory run store, SSE progress, stateless what-if endpoint |
 | 4. Frontend | Upload/paste/form input, live agent progress, results dashboard, what-ifs, details with sources, negotiation email |
-| 5. QA | 102 automated tests, ground-truth evaluation (195/195 fields, exact take-home), privacy and failure tests, desktop and mobile checks |
+| 5. QA | 102 automated tests (now 212), ground-truth evaluation (195/195 fields, exact take-home), privacy and failure tests, desktop and mobile checks |
 | 6. Deployment | Dockerfile, Render blueprint, one-click local launcher |
 | 7. Docs | This README, architecture page, demo guide |
+| Refactor 0–6 | Audit; agent framework (contracts, read-only views, single-writer merge); one loader per agent; the Negotiation Coach split; architecture tests and the distinctness matrix; a rebuilt, accessible UI; lint/type checks and `scripts/check.sh`; these docs |
 
-A timed 2–3 minute demo video script is in **[docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md)**.
+A timed 2–3 minute demo video script is in **[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)**.
 
 ---
 

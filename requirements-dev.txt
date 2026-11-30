@@ -1,0 +1,5 @@
+# Development-only tools (not installed in the Docker image)
+-r requirements.txt
+ruff==0.14.*
+mypy==1.18.*
+pandas-stubs

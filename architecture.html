@@ -6,68 +6,58 @@
 <title>TrueOffer Architecture</title>
 <style>
   :root {
-    --navy: #0C234B; --red: #AB0520; --arroyo: #106AB1; --azurite: #1E5288; --oasis: #378DBD; --sky: #81D3EB;
-    --ink: #111827; --muted: #4B5563; --line: #D1D5DB; --soft: #F3F4F6; --bg: #FFFFFF;
+    --blue: #0C234B; --red: #AB0520; --tinta: #03132E; --azurite: #1E5288; --arroyo: #106AB1; --rain: #81CEEB;
+    --sonoran: #850000; --ink: #111827; --muted: #4B5563; --line: #D1D5DB; --soft: #F3F4F6; --tint: #EEF1F6;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 11px/1.35 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  .page { max-width: 1100px; margin: 0 auto; padding: 18px 22px; }
-  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid var(--navy); padding-bottom: 8px; }
-  h1 { margin: 0; font-size: 24px; color: var(--navy); letter-spacing: -.3px; }
+  html, body { margin: 0; background: #fff; color: var(--ink);
+    font: 10.5px/1.35 Inter, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 16px 22px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid var(--blue); padding-bottom: 6px; }
+  h1 { margin: 0; font-size: 22px; color: var(--blue); letter-spacing: -.3px; }
   h1 span { color: var(--red); }
-  .tag { color: var(--muted); font-size: 12px; margin-top: 2px; }
-  .meta { text-align: right; color: var(--muted); font-size: 10.5px; }
-  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--navy); margin: 12px 0 6px; }
-
-  /* Diagram */
-  .flow { display: grid; grid-template-columns: 150px 1fr 160px; gap: 10px; align-items: stretch; margin-top: 10px; }
+  .tag { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .meta { text-align: right; color: var(--muted); font-size: 10px; }
+  h2 { font-size: 11.5px; color: var(--blue); margin: 10px 0 5px; }
+  .side { display: grid; grid-template-columns: 140px 16px 1fr 16px 150px; margin-top: 10px; }
   .col { display: flex; flex-direction: column; gap: 6px; justify-content: center; }
   .box { border: 1.5px solid var(--line); border-radius: 8px; padding: 6px 8px; background: #fff; }
-  .box b { color: var(--navy); }
-  .in { border-color: var(--oasis); }
-  .out { border-color: var(--navy); background: #EEF1F6; }
-  .orch { border: 2px dashed var(--navy); border-radius: 12px; padding: 8px 10px 10px; position: relative; }
-  .orch > .label { position: absolute; top: -9px; left: 12px; background: #fff; padding: 0 6px; font-weight: 700; color: var(--navy); font-size: 11px; }
-  .stage { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: center; }
-  .stage + .handoff + .stage { margin-top: 0; }
-  .stage .s { font-weight: 700; font-size: 10px; color: var(--muted); text-transform: uppercase; line-height: 1.2; }
+  .box b { color: var(--blue); }
+  .out { border-color: var(--blue); background: var(--tint); }
+  .arrow { display: flex; align-items: center; justify-content: center; color: var(--blue); font-size: 16px; }
+  .orch { border: 2px dashed var(--blue); border-radius: 12px; padding: 14px 10px 8px; position: relative; }
+  .orch > .label { position: absolute; top: -9px; left: 12px; background: #fff; padding: 0 6px; font-weight: 700; color: var(--blue); font-size: 10.5px; }
+  .stage { display: grid; grid-template-columns: 70px 1fr; gap: 8px; align-items: stretch; }
+  .s { font-weight: 700; font-size: 9.5px; color: var(--muted); line-height: 1.25; align-self: center; }
   .agents { display: grid; gap: 6px; }
-  .agents.three { grid-template-columns: repeat(3, 1fr); }
   .agents.four { grid-template-columns: repeat(4, 1fr); }
-  .agent { border-radius: 8px; padding: 6px 8px; color: #fff; }
-  .agent .n { font-size: 9.5px; opacity: .85; font-weight: 700; letter-spacing: .04em; }
-  .agent .t { font-weight: 700; font-size: 11.5px; }
-  .agent .d { font-size: 10px; opacity: .92; margin-top: 2px; }
-  .a1 { background: var(--azurite); } .a2 { background: var(--arroyo); } .a3 { background: var(--oasis); }
-  .a4 { background: var(--azurite); } .a5 { background: var(--arroyo); } .a6 { background: var(--red); }
-  .handoff { margin: 4px 0 4px 82px; font-size: 10px; color: var(--muted); }
-  .handoff::before { content: "▼ "; color: var(--navy); font-size: 10px; }
-  .handoff code { background: var(--soft); border-radius: 4px; padding: 0 4px; color: var(--ink); }
-  .arrow { display: flex; align-items: center; justify-content: center; color: var(--navy); font-size: 18px; }
-  .side { display: grid; grid-template-columns: 150px 18px 1fr 18px 160px; }
-  .loop { margin-top: 6px; font-size: 10px; color: var(--muted); border-left: 3px solid var(--sky); padding: 3px 8px; background: #F7FBFE; }
-
-  /* Tables */
-  .grid2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; }
-  table { width: 100%; border-collapse: collapse; font-size: 10px; }
-  th { text-align: left; color: var(--muted); font-size: 9.5px; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1.5px solid var(--navy); padding: 3px 4px; }
-  td { border-bottom: 1px solid var(--line); padding: 3px 4px; vertical-align: top; }
-  td:first-child { font-weight: 700; color: var(--navy); white-space: nowrap; }
-  ul { margin: 0; padding-left: 15px; }
-  li { margin: 1.5px 0; }
-  .note { color: var(--muted); font-size: 9.5px; margin-top: 8px; border-top: 1px solid var(--line); padding-top: 5px; }
-  .pill { display: inline-block; border: 1px dashed #9CA3AF; border-radius: 999px; padding: 0 5px; font-size: 9px; color: #374151; background: var(--soft); }
-
+  .agent { border-radius: 8px; padding: 6px 8px; color: #fff; background: var(--azurite); }
+  .agent .t { font-weight: 700; font-size: 11px; }
+  .agent .m { font-size: 9.5px; margin-top: 1px; }
+  .agent .k { font-size: 9px; margin-top: 4px; color: var(--rain); font-weight: 700; }
+  .agent .v { font-size: 9.5px; }
+  .agent code { color: #fff; font-weight: 700; }
+  .p1 { background: var(--blue); } .p2 { background: var(--azurite); } .p3 { background: var(--tinta); } .p4 { background: var(--sonoran); }
+  .handoff { margin: 4px 0 4px 78px; font-size: 9.5px; color: var(--muted); }
+  .handoff::before { content: "▼ "; color: var(--blue); }
+  .handoff code, td code, li code { background: var(--soft); border-radius: 4px; padding: 0 3px; color: var(--ink); }
+  .loop { margin-top: 6px; font-size: 9.5px; color: var(--muted); border-left: 3px solid var(--arroyo); padding: 3px 8px; background: var(--soft); }
+  .grid2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5px; }
+  th { text-align: left; color: var(--muted); font-size: 9px; border-bottom: 1.5px solid var(--blue); padding: 2px 4px; }
+  td { border-bottom: 1px solid var(--line); padding: 2px 4px; vertical-align: top; }
+  td:first-child { font-weight: 700; color: var(--blue); white-space: nowrap; }
+  ul { margin: 0; padding-left: 14px; } li { margin: 1.5px 0; }
+  .note { color: var(--muted); font-size: 9px; margin-top: 6px; border-top: 1px solid var(--line); padding-top: 4px; }
+  .pill { border: 1px dashed #6B7280; border-radius: 999px; padding: 0 4px; font-size: 8.5px; color: #374151; background: var(--soft); }
   @media print {
-    @page { size: letter landscape; margin: 0.3in; }
+    @page { size: letter landscape; margin: 0.25in; }
     .page { padding: 0; max-width: none; }
     html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
   @media screen and (max-width: 760px) {
-    .side, .grid2 { grid-template-columns: 1fr; }
-    .arrow { transform: rotate(90deg); }
-    .agents.three, .agents.four { grid-template-columns: 1fr 1fr; }
+    .side, .grid2 { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); }
+    .agents.four { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -76,81 +66,101 @@
   <header>
     <div>
       <h1>True<span>Offer</span> · System Architecture</h1>
-      <div class="tag">A multi-agent AI product that compares 2–3 job offers by what each is <b>really</b> worth after taxes, rent, cost of living, benefits and lifestyle.</div>
+      <div class="tag">Seven distinct agents compare 2–3 job offers by the money each really leaves you every month, and how each city fits your life.</div>
     </div>
-    <div class="meta">BNAN 420 · Project B: Agentic AI Product<br>6 agents · 3 stages · 1 orchestrator</div>
+    <div class="meta">BNAN 420 · Project B: Agentic AI Product<br>7 agents · 4 stages · 1 orchestrator · 0 shared data sources or outputs</div>
   </header>
 
-  <div class="side" style="margin-top:12px">
+  <div class="side">
     <div class="col">
-      <div class="box in"><b>Offer letters (2–3)</b><br>PDF · phone photo · Word · pasted text · manual form</div>
-      <div class="box in"><b>Student profile</b><br>loans · housing / roommates · 401(k) % · home city · 0–5 lifestyle priorities · scorecard weights</div>
+      <div class="box"><b>Offer letters (2–3)</b><br>PDF · phone photo · Word · pasted text · manual form</div>
+      <div class="box"><b>Your profile</b><br>loans · housing · 401(k) % · home city · 0–5 priorities · scorecard weights</div>
     </div>
     <div class="arrow">➜</div>
 
     <div class="orch">
-      <div class="label">ORCHESTRATOR · services/orchestrator.py · passes a typed PipelineState between stages</div>
-      <div class="stage" style="margin-top:6px">
-        <div class="s">Stage 1<br>parallel,<br>one per offer</div>
-        <div class="agents three">
-          <div class="agent a1"><div class="n">AGENT 1 · OFFER A</div><div class="t">Offer Parser</div><div class="d">PDF text / offline OCR → 20 fields with evidence quotes → metro match</div></div>
-          <div class="agent a1"><div class="n">AGENT 1 · OFFER B</div><div class="t">Offer Parser</div><div class="d">Same job, runs at the same time</div></div>
-          <div class="agent a1"><div class="n">AGENT 1 · OFFER C</div><div class="t">Offer Parser</div><div class="d">Optional third offer</div></div>
-        </div>
-      </div>
-      <div class="handoff">hands off <code>OfferParserOutput</code> per offer: salary, bonus, 401(k) formula, equity, PTO… + city, state, metro (CBSA). Missing fields = "not stated in offer"</div>
+      <div class="label">ORCHESTRATOR · schedules · builds read-only views · merges owned outputs · no business logic</div>
       <div class="stage">
-        <div class="s">Stage 2<br>4 agents in<br>parallel</div>
-        <div class="agents four">
-          <div class="agent a2"><div class="n">AGENT 2 · gets salary, state, city</div><div class="t">Tax &amp; Take-Home</div><div class="d">2026 federal, FICA, state &amp; city tax → monthly take-home</div></div>
-          <div class="agent a3"><div class="n">AGENT 3 · gets metro, housing</div><div class="t">Cost of Living</div><div class="d">Market rent + groceries, transport, utilities, fun → city budget</div></div>
-          <div class="agent a4"><div class="n">AGENT 4 · gets title, salary, company</div><div class="t">Market &amp; Company</div><div class="d">BLS occupation match → pay percentile, leverage, culture</div></div>
-          <div class="agent a5"><div class="n">AGENT 5 · gets metro, priorities</div><div class="t">Lifestyle Fit</div><div class="d">Weather, commute, outdoors, nightlife, family distance → fit score</div></div>
-        </div>
-      </div>
-      <div class="handoff">hands off <code>TaxOutput</code> · <code>CostOfLivingOutput</code> · <code>MarketOutput</code> · <code>LifestyleOutput</code>, each with confidence, log and sources</div>
-      <div class="stage">
-        <div class="s">Stage 3<br>synthesis</div>
+        <div class="s">Stage 1<br>Read each offer<br>(one per offer, parallel)</div>
         <div class="agents">
-          <div class="agent a6"><div class="n">AGENT 6 · gets all outputs + profile</div><div class="t">Decision Strategist</div><div class="d">Money left over = take-home − rent − living − loans · weighted 5-part scorecard · tie check · "what would flip the decision" re-runs · negotiation email · recruiter questions</div></div>
+          <div class="agent p1"><div class="t">1 · Offer Parser</div><div class="m">Extracts structured offer terms from each offer document.</div>
+            <div class="k">EXCLUSIVE DATA</div><div class="v">Raw letters · offline OCR · metro registry + place→metro crosswalk</div>
+            <div class="k">OWNS</div><div class="v"><code>parsed_offers</code> · 20 terms with quotes, "not stated in offer", matched metro</div></div>
         </div>
       </div>
-      <div class="loop"><b>Coordination:</b> asyncio.gather runs each stage in parallel · per-agent timeout · if an agent fails the run continues and the report is flagged "partial" · progress events stream live to the browser (Server-Sent Events) · <b>What-if loop:</b> sliders call <code>/api/recalculate</code>, which re-runs Agent 6's scoring with the same code, instantly.</div>
+      <div class="handoff">each Stage 2 agent gets only its slice: pay terms + tax location → Paycheck · metro → Cost of Living, Lifestyle · title, company, base, metro → Market</div>
+      <div class="stage">
+        <div class="s">Stage 2<br>Analyze<br>(4 in parallel)</div>
+        <div class="agents four">
+          <div class="agent p2"><div class="t">2 · Paycheck Agent</div><div class="m">Calculates take-home pay after federal, FICA, state and local taxes and pre-tax 401(k).</div>
+            <div class="k">EXCLUSIVE DATA</div><div class="v">IRS 2026 · Tax Foundation · city taxes · KFF premium</div>
+            <div class="k">OWNS</div><div class="v"><code>paychecks</code> · take-home, tax lines, total comp, what-if prices</div></div>
+          <div class="agent p2"><div class="t">3 · Cost of Living</div><div class="m">Prices a realistic monthly budget for each city given your housing choice.</div>
+            <div class="k">EXCLUSIVE DATA</div><div class="v">Zillow ZORI · Census ACS rents · BLS CE · BEA RPP</div>
+            <div class="k">OWNS</div><div class="v"><code>city_budgets</code> · rent, living costs, your fixed costs</div></div>
+          <div class="agent p2"><div class="t">4 · Market Agent</div><div class="m">Benchmarks each salary against BLS wage data and summarizes review signals.</div>
+            <div class="k">EXCLUSIVE DATA</div><div class="v">BLS OEWS May 2025 · <b>SIMULATED</b> reviews</div>
+            <div class="k">OWNS</div><div class="v"><code>market_benchmarks</code> · percentile, culture</div></div>
+          <div class="agent p2"><div class="t">5 · Lifestyle Agent</div><div class="m">Scores each city against your lifestyle priorities.</div>
+            <div class="k">EXCLUSIVE DATA</div><div class="v">NOAA normals · ACS age &amp; commute · NPS parks · coordinates</div>
+            <div class="k">OWNS</div><div class="v"><code>lifestyle_scores</code> · fit, 5 dimensions</div></div>
+        </div>
+      </div>
+      <div class="handoff">hands off <code>paychecks</code> · <code>city_budgets</code> · <code>market_benchmarks</code> · <code>lifestyle_scores</code> (each with confidence, log, sources) + offer labels + your weights</div>
+      <div class="stage">
+        <div class="s">Stage 3<br>Decide</div>
+        <div class="agents">
+          <div class="agent p3"><div class="t">6 · Decision Strategist</div><div class="m">Combines every agent's output into a weighted scorecard, a recommendation and a sensitivity analysis.</div>
+            <div class="k">EXCLUSIVE DATA</div><div class="v">Scoring weights and formula only: loads no dataset, recomputes no tax, rent, wage or lifestyle number</div>
+            <div class="k">OWNS</div><div class="v"><code>decision</code> · money left over = take-home − budget · scorecard · tie check · what would flip it</div></div>
+        </div>
+      </div>
+      <div class="handoff">hands off <code>decision</code> (the chosen offer + scorecard) · with <code>market_benchmarks</code> and the offers' stated terms</div>
+      <div class="stage">
+        <div class="s">Stage 4<br>Negotiate</div>
+        <div class="agents">
+          <div class="agent p4"><div class="t">7 · Negotiation Coach</div><div class="m">Writes the negotiation email and recruiter questions for your chosen offer.</div>
+            <div class="k">EXCLUSIVE DATA</div><div class="v">Negotiation playbook only · cites only the Market Agent's evidence · never re-ranks</div>
+            <div class="k">OWNS</div><div class="v"><code>negotiation</code> · talking points, email (copy / DOCX / PDF), questions for each recruiter</div></div>
+        </div>
+      </div>
+      <div class="loop"><b>Coordination:</b> per-agent timeout; a failed agent marks the run "partial" and later stages continue · progress streams live (Server-Sent Events) · every handoff is logged by field name only · <b>What-if loop:</b> <code>/api/recalculate</code> re-runs agents 2, 3 and 6 with no LLM.</div>
     </div>
 
     <div class="arrow">➜</div>
     <div class="col">
-      <div class="box out"><b>Comparison dashboard</b><br>winner + monthly difference · where each paycheck goes · offer cards · scorecard · what-ifs · details with formula &amp; source for every number · negotiation email</div>
-      <div class="box"><b>Human in the loop</b><br>Student reviews extracted fields &amp; evidence, fills gaps, tests assumptions, and edits and sends the email themselves.</div>
+      <div class="box out"><b>Results page</b><br>verdict · scorecard · breakdown tabs (each names its agent) · what-if · negotiation · under the hood</div>
+      <div class="box"><b>Human in the loop</b><br>You review every term and its quote, fill gaps, test assumptions, and edit and send the email yourself.</div>
     </div>
   </div>
 
   <div class="grid2">
     <div>
-      <h2>Why each agent exists</h2>
+      <h2>Why these are separate agents</h2>
       <table>
-        <tr><th>Agent</th><th>Specialized job</th><th>Data it uses</th></tr>
-        <tr><td>1 Offer Parser</td><td>Letters are messy and inconsistent; one agent turns any format into the same structured fields and never guesses</td><td>pdfplumber, RapidOCR (offline ML), rules engine, Census Gazetteer</td></tr>
-        <tr><td>2 Tax</td><td>Taxes are the biggest hidden difference between cities</td><td>IRS Rev. Proc. 2025-32, IRS Pub 15, Tax Foundation 2026, city tax sources</td></tr>
-        <tr><td>3 Cost of Living</td><td>Rent and prices decide what a salary is worth</td><td>Zillow ZORI, Census ACS 2024, BLS Consumer Expenditure, BEA price parities</td></tr>
-        <tr><td>4 Market</td><td>Is the pay fair locally? That's negotiation leverage</td><td>BLS OEWS May 2025; <span class="pill">SIMULATED</span> reviews</td></tr>
-        <tr><td>5 Lifestyle</td><td>Money isn't everything; it scores what <i>this</i> student cares about</td><td>NOAA normals, Census ACS, BEA, national parks list</td></tr>
-        <tr><td>6 Strategist</td><td>Combines everything into one decision and tests how robust it is</td><td>Outputs of agents 1–5</td></tr>
+        <tr><th>Agent</th><th>Its one decision</th><th>Must NOT</th></tr>
+        <tr><td>1 Offer Parser</td><td>What each term is (or "not stated"), and which metro the job is in</td><td>calculate taxes, judge salary, compare offers</td></tr>
+        <tr><td>2 Paycheck</td><td>Which taxes apply where you work; what the package is worth</td><td>look up rent, judge market fairness, rank offers</td></tr>
+        <tr><td>3 Cost of Living</td><td>Which rent scenario fits you; how local prices scale spending</td><td>calculate taxes, compute money left over, rank offers</td></tr>
+        <tr><td>4 Market</td><td>Which BLS occupation matches; where the pay falls locally</td><td>calculate taxes, look up rent, recommend, give advice</td></tr>
+        <tr><td>5 Lifestyle</td><td>How well each city fits your priorities</td><td>touch any money number</td></tr>
+        <tr><td>6 Strategist</td><td>Money left over, ranking, tie, what would flip it</td><td>load data, recompute any tax, rent, wage or lifestyle number</td></tr>
+        <tr><td>7 Coach</td><td>What to ask for, and what to ask each recruiter</td><td>change the recommendation, invent market data</td></tr>
       </table>
     </div>
     <div>
-      <h2>Design decisions</h2>
+      <h2>How distinctness is enforced</h2>
       <ul>
-        <li><b>Independent agents run in parallel:</b> agents 2–5 don't depend on each other, so Stage 2 runs them together.</li>
-        <li><b>Deterministic money math:</b> every dollar comes from code over public data (core/finance.py), never from a language model.</li>
-        <li><b>Evidence over guessing:</b> each field cites its quote; missing items say "not stated in offer."</li>
-        <li><b>Runs with no API key:</b> each agent has a local engine; Claude is optional for language tasks only, and a guard rejects new dollar figures.</li>
-        <li><b>Private:</b> offers are processed in memory, never stored or logged; results expire in 30 minutes.</li>
-        <li><b>Verified:</b> 195/195 sample fields extracted correctly; take-home exact to the cent vs. an independent worksheet; 102 automated tests.</li>
+        <li><b>Contracts in code:</b> each agent declares mission, reads, writes, data and must-not; <code>docs/AGENT_CONTRACTS.md</code> is generated from them.</li>
+        <li><b>Read-only views:</b> an agent receives only the fields its contract lists, as frozen copies.</li>
+        <li><b>Single writer:</b> the merge step rejects any output for a field the agent doesn't own.</li>
+        <li><b>Exclusive loaders:</b> each data loader is imported by exactly one agent.</li>
+        <li><b>86 architecture tests</b> (imports parsed with <code>ast</code>) fail the build on any overlap; each agent also runs alone from a saved fixture.</li>
+        <li><b>Verified:</b> 195/195 fields; take-home exact to the cent vs. an independent worksheet; 212 tests; deterministic money math, no API key needed.</li>
       </ul>
     </div>
   </div>
-  <div class="note">Stack: FastAPI + pydantic (typed agent contracts in core/models.py) · React + TypeScript + Tailwind · Server-Sent Events · Docker. Built with Claude Code. Estimates for comparison, not financial advice. Sample companies and reviews are SIMULATED.</div>
+  <div class="note">Stack: FastAPI + pydantic (BaseAgent, typed handoffs) · React + TypeScript + Tailwind · Server-Sent Events · Docker. Built with Claude Code. Estimates for comparison, not financial advice. <span class="pill">SIMULATED</span> sample companies and reviews are fictional.</div>
 </div>
 </body>
 </html>

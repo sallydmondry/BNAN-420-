@@ -1,0 +1,34 @@
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["frontend", "backend/data/raw"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "D1", "C4", "SIM", "RUF"]
+ignore = [
+  "D105", "D107",   # magic methods / __init__ docstrings
+  "RUF001", "RUF002", "RUF003",  # intentional typographic characters (−, ×, ’) in user-facing text
+  "UP007", "UP045", # keep Optional[...] style used across the models
+  "SIM108",         # ternaries are not always clearer
+  "B008",           # FastAPI-style defaults
+  "C408",           # dict(...) calls read fine in the data builders
+]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/**/tests/*.py" = ["D1", "E501"]
+"backend/tests/*.py" = ["D1", "E501"]
+"backend/conftest.py" = ["D1"]
+"backend/data/download_data.py" = ["D1"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.11"
+files = ["backend"]
+exclude = ["backend/data/raw/", "backend/.*/tests/", "backend/tests/", "backend/conftest.py"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+plugins = ["pydantic.mypy"]
