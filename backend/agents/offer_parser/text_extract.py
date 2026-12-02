@@ -45,6 +45,11 @@ def _ocr_engine():
         return _OCR
 
 
+def warm_up_ocr() -> None:
+    """Load the OCR models now (called once at server start) so the first photo isn't slowed by it."""
+    _ocr_engine()
+
+
 def _ocr_image(img) -> str:
     """OCR a PIL image and return its lines in reading order."""
     import numpy as np

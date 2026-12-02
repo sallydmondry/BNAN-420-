@@ -8,11 +8,14 @@ pandas==2.3.*
 pyarrow==22.*
 openpyxl==3.1.*
 anthropic>=0.70
-pdfplumber==0.11.*
-pypdfium2>=4.30
-Pillow>=11
-rapidocr==3.*
-onnxruntime>=1.20
+# OCR / PDF / image stack pinned to the exact versions tested together (a fresh deploy must not pull new ones)
+pdfplumber==0.11.10
+pypdfium2==5.15.2
+Pillow==13.0.0
+rapidocr==3.10.0
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
 python-docx==1.2.*
 fpdf2==2.8.*
 httpx>=0.27

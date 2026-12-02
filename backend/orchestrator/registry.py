@@ -50,6 +50,11 @@ def supported_metros() -> list[dict[str, Any]]:
     return OFFER_PARSER.supported_metros()
 
 
+def warm_up() -> None:
+    """Ask agents with slow one-time setup (the Offer Parser's OCR models) to do it now."""
+    OFFER_PARSER.warm_up()
+
+
 def by_key(key: str) -> BaseAgent[Any, Any]:
     """Look up an agent by its contract key."""
     return next(a for a in AGENTS if a.contract.key == key)

@@ -18,7 +18,7 @@ from typing import Any, Optional
 from backend.agents.offer_parser import tools as L
 from backend.agents.offer_parser.extractor import extract_fields, offer_likelihood
 from backend.agents.offer_parser.models import OfferParserView, ParserProfile
-from backend.agents.offer_parser.text_extract import UnsupportedFile, extract_text
+from backend.agents.offer_parser.text_extract import UnsupportedFile, extract_text, warm_up_ocr
 from backend.core import llm
 from backend.core.agent_base import BaseAgent
 from backend.core.config import get_settings
@@ -260,6 +260,11 @@ class OfferParserAgent(BaseAgent[OfferParserView, ParsedOffer]):
     def view_for(raw: RawOffer, remote_city: Optional[str] = None) -> OfferParserView:
         """Convenience for tests and fixtures: the view the orchestrator would build for one offer."""
         return OfferParserView(raw_offers={raw.offer_id: raw}, user_profile=ParserProfile(remote_city=remote_city))
+
+    @staticmethod
+    def warm_up() -> None:
+        """Load the offline OCR models ahead of the first upload (slow CPUs can take a while)."""
+        warm_up_ocr()
 
     @staticmethod
     def supported_metros() -> list[dict[str, Any]]:

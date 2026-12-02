@@ -12,5 +12,7 @@ services:
         value: "12"
       - key: MAX_CONCURRENT_RUNS
         value: "4"
+      - key: AGENT_TIMEOUT_SECONDS
+        value: "120"            # the free plan's CPU is slow; OCR on a phone photo can take a while
       - key: CORS_ORIGINS
         value: ""

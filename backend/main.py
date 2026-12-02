@@ -5,6 +5,10 @@
 
 from __future__ import annotations
 
+import threading
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
@@ -13,8 +17,18 @@ from fastapi.staticfiles import StaticFiles
 from backend.api.exports import router as export_router
 from backend.api.routes import router
 from backend.core.config import FRONTEND_DIST, get_settings
+from backend.orchestrator import registry
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """Warm up slow one-time setup (OCR models) in the background; the server answers immediately."""
+    threading.Thread(target=registry.warm_up, name="warm-up", daemon=True).start()
+    yield
+
 
 app = FastAPI(
+    lifespan=lifespan,
     title="TrueOffer",
     version="1.0.0",
     description="Compare job offers by what they're really worth after taxes, rent and living costs.",
