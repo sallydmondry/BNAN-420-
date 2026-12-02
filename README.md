@@ -369,7 +369,7 @@ architecture.html · Dockerfile · render.yaml · run.sh · Start TrueOffer.comm
 | 7. Docs | This README, architecture page, demo guide |
 | Refactor 0–6 | Audit; agent framework (contracts, read-only views, single-writer merge); one loader per agent; the Negotiation Coach split; architecture tests and the distinctness matrix; a rebuilt, accessible UI; lint/type checks and `scripts/check.sh`; these docs |
 
-A timed 2–3 minute demo video script is in **[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)**.
+A timed 3 minute demo video script is in **[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)**.
 
 ---
 
